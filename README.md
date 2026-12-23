@@ -50,6 +50,7 @@ Next.js will start the development server on [http://localhost:3000/](http://loc
 
     pnpm typecheck
     pnpm lint
+    pnpm check:unused
     pnpm build
     pnpm preview
 

@@ -1,7 +1,7 @@
 project:
   name: alsu-me
   type: frontend
-  canonical_state_dir: .agents/project-files/state
+  canonical_state_dir: docs/state
 
 runtime:
   node: "26.15.0"
@@ -10,6 +10,7 @@ runtime:
 commands:
   typecheck: pnpm typecheck
   lint: pnpm lint
+  check_unused: pnpm check:unused
   build: pnpm build
   dev: pnpm dev
   preview: pnpm preview

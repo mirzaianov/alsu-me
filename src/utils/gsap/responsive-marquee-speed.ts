@@ -1,4 +1,4 @@
-export const responsiveMarqueeSpeeds = {
+const responsiveMarqueeSpeeds = {
   desktop: 44,
   mobile: 20,
   tablet: 28,

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "owner": "agy-1a68da2d",
+  "turn_id": "turn-4",
+  "checkout": {
+    "git": true,
+    "branch": "chore/KAN-174-dependabot",
+    "head": "3b9edc5cc7e37200a8c7553ad843f17a11c2f532"
+  },
+  "input_fingerprint": {
+    "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369",
+    "scope": "git:project-inputs",
+    "excluded": [
+      "docs/state/recovery.json",
+      "docs/state/recovery.previous.json",
+      "docs/tasks/**",
+      "private-config-and-key-paths",
+      "generated-and-runtime-directories"
+    ]
+  },
+  "inline": {
+    "completed": [
+      "Migrated .agents/project-files/ into docs/ and docs/state/recovery.json",
+      "Installed scripts/branch-policy.py, .github/workflows/branch-policy.yml, and hosted native hooks",
+      "Added knip 6.56.2, knip.json, pnpm check:unused, and cleaned 6 unused packages plus 1 unused export",
+      "Verified typecheck, lint, check:unused, build, Knip violation probe, real commit-msg probes, and 14 disposable branch-policy probes"
+    ],
+    "next_action": "Review diff and decide on commit and optional further adoptions",
+    "goal": "Migrate to session recovery, adopt R14Z branch preset, and add Knip",
+    "remaining": [
+      "Review and commit changes",
+      "Update GitHub Protect Develop and Protect Main rulesets from validate-branch-flow to branch-policy and disable squash/rebase merging"
+    ]
+  },
+  "verification": [
+    {
+      "result": "exit 0; static / prerendered",
+      "fingerprint": {
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ],
+        "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369"
+      },
+      "command": "pnpm typecheck && pnpm lint && pnpm check:unused && pnpm build"
+    },
+    {
+      "result": "14/14 branch probes, 3/3 commit-msg probes, knip violation=1 clean=0",
+      "fingerprint": {
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ],
+        "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369"
+      },
+      "command": "disposable branch-policy probes + real commit-msg probes + knip violation probe"
+    }
+  ]
+}

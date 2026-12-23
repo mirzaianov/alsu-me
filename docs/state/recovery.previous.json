@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "owner": "agy-1a68da2d",
+  "turn_id": "turn-3",
+  "checkout": {
+    "git": true,
+    "branch": "chore/KAN-174-dependabot",
+    "head": "3b9edc5cc7e37200a8c7553ad843f17a11c2f532"
+  },
+  "input_fingerprint": {
+    "digest": "fdd5a0fc15a379df2c45678ce71e6902d5554579478e030c1e0a384126963ed3",
+    "scope": "git:project-inputs",
+    "excluded": [
+      "docs/state/recovery.json",
+      "docs/state/recovery.previous.json",
+      "docs/tasks/**",
+      "private-config-and-key-paths",
+      "generated-and-runtime-directories"
+    ]
+  },
+  "inline": {
+    "goal": "Migrate to session recovery, adopt R14Z branch preset, and add Knip",
+    "completed": [
+      "Created canonical docs/ files preserving legacy state facts"
+    ],
+    "remaining": [
+      "Retire legacy .agents/project-files and update AGENTS.md and settings.yaml",
+      "Install scripts/branch-policy.py, .github/workflows/branch-policy.yml, and local native hooks",
+      "Install and configure Knip and verify failure behavior",
+      "Run full probes and project checks"
+    ],
+    "next_action": "Verify recovery readback, retire legacy summaries, adopt branch preset, and add Knip"
+  }
+}

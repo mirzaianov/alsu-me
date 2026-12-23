@@ -1,0 +1,59 @@
+name: Branch policy
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  branch-policy:
+    name: branch-policy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - name: Validate source, target, and released ancestry
+        env:
+          POLICY_SOURCE: ${{ github.event.pull_request.head.ref }}
+          POLICY_TARGET: ${{ github.event.pull_request.base.ref }}
+          POLICY_NUMBER: ${{ github.event.pull_request.number }}
+          POLICY_SOURCE_PROJECT: ${{ github.event.pull_request.head.repo.full_name }}
+          POLICY_TARGET_PROJECT: ${{ github.repository }}
+        run: |
+          git fetch --no-tags origin \
+            "+refs/pull/$POLICY_NUMBER/head:refs/remotes/policy/head" \
+            "+refs/heads/$POLICY_TARGET:refs/remotes/policy/base" \
+            +refs/heads/develop:refs/remotes/policy/develop
+          python3 scripts/branch-policy.py check-route \
+            "$POLICY_SOURCE" "$POLICY_TARGET" \
+            refs/remotes/policy/head refs/remotes/policy/base \
+            --source-project "$POLICY_SOURCE_PROJECT" \
+            --target-project "$POLICY_TARGET_PROJECT" \
+            --develop refs/remotes/policy/develop
+
+  hotfix-sync:
+    name: hotfix-sync
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Check released sources have reached develop
+        run: |
+          git fetch --no-tags origin \
+            +refs/heads/main:refs/remotes/policy/main \
+            +refs/heads/develop:refs/remotes/policy/develop
+          python3 scripts/branch-policy.py check-sync \
+            refs/remotes/policy/main refs/remotes/policy/develop
