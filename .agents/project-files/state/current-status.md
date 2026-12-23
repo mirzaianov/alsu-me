@@ -10,7 +10,7 @@ Status: project-state current repository state
 
 ## Current Tooling Baseline
 
-- Node.js `24.21.0` LTS is pinned in `.nvmrc`; `package.json` allows Node `>=24.21.0`.
+- Node.js `26.15.0` LTS is pinned in `.nvmrc`; `package.json` allows Node `>=26.15.0`.
 - pnpm is the package manager; `packageManager` pins stable `pnpm@12.8.1` and `package.json` requires pnpm `>=12.8.1`. [Reason why added: the toolchain follows the latest Node.js LTS and stable pnpm releases; pnpm has no separate LTS channel.]
 - A local `preinstall` guard in `scripts/ensure-pnpm.js` rejects non-pnpm installs and accepts pnpm lifecycles detected from the package-manager user agent, executable path including Corepack's pnpm `.mjs` entrypoint, or Vercel's missing-user-agent install environment.
 - `pnpm-workspace.yaml` enforces `minimumReleaseAge: 10080` and version-scoped `allowBuilds` for `sharp@0.34.5` and `unrs-resolver@1.12.2`. [Reason why added: fresh installs should wait seven days before resolving newly published package versions while still allowing required native package install scripts.]
