@@ -1,19 +1,22 @@
-'use client';
+"use client";
 
-import { useState, useRef, useEffect } from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import Image, { type StaticImageData } from 'next/image';
-import TestimonialDialog from './testimonial-dialog';
-import styles from './testimonial-card.module.css';
+import { Dialog } from "@base-ui/react/dialog";
+import Image from "next/image";
+import type { StaticImageData } from "next/image";
+import { useState, useRef, useEffect } from "react";
 
-type TestimonialCardLabels = {
+import TestimonialDialog from "./testimonial-dialog";
+
+import styles from "./testimonial-card.module.css";
+
+interface TestimonialCardLabels {
   readMore: string;
   readFullAriaPrefix: string;
   fullReviewTitlePrefix: string;
   closeDialog: string;
-};
+}
 
-type TestimonialCardProps = {
+interface TestimonialCardProps {
   src: StaticImageData;
   alt: string;
   fullName: string;
@@ -22,7 +25,7 @@ type TestimonialCardProps = {
   labels: TestimonialCardLabels;
   pauseCarousel: () => void;
   resumeCarousel: () => void;
-};
+}
 
 const TestimonialCard = ({
   src,
@@ -47,6 +50,7 @@ const TestimonialCard = ({
     }
 
     let isActive = true;
+
     const updateClampState = () => {
       if (!isActive) {
         return;
@@ -73,6 +77,7 @@ const TestimonialCard = ({
     }
 
     setIsModalOpen(open);
+
     if (open) {
       pauseCarousel();
     } else {
@@ -91,12 +96,7 @@ const TestimonialCard = ({
       <figure className={styles.testimonialCard}>
         <figcaption className={styles.header}>
           <div className={styles.person}>
-            <Image
-              className={styles.avatar}
-              src={src}
-              alt={alt}
-              sizes="56px"
-            />
+            <Image className={styles.avatar} src={src} alt={alt} sizes="56px" />
             <div className={styles.meta}>
               <p className={styles.name}>{fullName}</p>
               <p className={styles.occupation}>{occupation}</p>
@@ -104,10 +104,7 @@ const TestimonialCard = ({
           </div>
         </figcaption>
         <blockquote className={styles.quote}>
-          <p
-            ref={paragraphRef}
-            className={styles.comment}
-          >
+          <p ref={paragraphRef} className={styles.comment}>
             {comment}
           </p>
         </blockquote>

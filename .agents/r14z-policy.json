@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "adopted_skills": [
+    "r14z-git-commit",
+    "r14z-project-harness",
+    "r14z-session-recovery"
+  ],
+  "project_files": [
+    ".agents/settings.yaml",
+    ".gitattributes",
+    ".github/workflows/branch-policy.yml",
+    ".husky/commit-msg",
+    ".husky/install.mjs",
+    "AGENTS.md",
+    "commitlint.config.js",
+    "knip.json",
+    "oxfmt.config.ts",
+    "oxlint.config.ts",
+    "package.json",
+    "scripts/branch-policy.py",
+    "stylelint.config.mjs"
+  ],
+  "exception_refs": [],
+  "branch_policy_hook": true,
+  "baseline": {
+    "declarations_digest": "edd1686faca81e9f5d00a6ff2a3aac852f9ea8f4f1b923bfc9c0d5e774e00dfe",
+    "global_files": {
+      "README.md": "1ac8e3c12cd8d096ad363c967a054381a01a7d622df3deee42922a1b2e329f0f",
+      "r14z-git-commit/SKILL.md": "19569bb644a8da4527da34afbe84615bc98192a7f515b7622a5efd064603d328",
+      "r14z-git-commit/agents/openai.yaml": "145026108420773a068b168c3c182cc71bddf7d90ea666f99adfeb13b4a4788b",
+      "r14z-git-commit/references/suggestion-hooks.md": "3f0d842f9e97ac3b486869a6e92535a212bfb1caad381711b91b8de4ed55d0a0",
+      "r14z-git-commit/scripts/check-commit-enforcement.mjs": "9f3532a61c34bd06c6176843fc935e452cb4e342eed55fdf67ff86afe64fa3d8",
+      "r14z-git-commit/scripts/commit-suggestion-hook.py": "440083dfee1e7436e2a0d343965e6f39e0dabbe943dde8d9a3e39297324ec91e",
+      "r14z-project-harness/SKILL.md": "4a7af4d516915b8a9d5e8fc79fd740d47aefeee94c643bfe31d29efd49a5d586",
+      "r14z-project-harness/agents/openai.yaml": "e68df097bf7afa52f2276aef829297b65c2a5740813b7d4d7cc5b5f45073b9f0",
+      "r14z-project-harness/assets/branch-policy/branch-policy.py": "7577597239a61eba95b1ea592ffc64544dffb369bc17a49a4e25b091ab2f741f",
+      "r14z-project-harness/assets/branch-policy/github-branch-policy.yml": "94ecfe0579d92d544676efc8dc7ffa811f025d8d8dada0fd0c5ba4669b349ee5",
+      "r14z-project-harness/assets/branch-policy/gitlab-branch-policy.yml": "6d38c8f17556228dac36162cbc8a43396c51d1c14e3e4074dd5451b271ad5774",
+      "r14z-project-harness/references/branch-policy.md": "9e76638383e27abcc9546a0efd07931397c55edfeca6d52acac1d9e499329fc3",
+      "r14z-project-harness/references/coding-standards.md": "7e16e57cbe5096da4a2dc5feda727dcb7364c2b6ea44aa499ed105fa7fc9c299",
+      "r14z-project-harness/references/commit-enforcement.md": "9cb6bbbc2fa5b50b2ec0e435cadbb1c0cab17d23a859bf4723ae7bf9f233aaf2",
+      "r14z-project-harness/references/css-color.md": "2648c4a05ff0b4737b1f61ad216853b3c50e9874207c6fbf48366e35254adc15",
+      "r14z-project-harness/references/development-quality.md": "ce1fbc4e2208d505fcbe2b022bfb954be6116612e1e2e37ff95e885f4917a594",
+      "r14z-project-harness/references/environment.md": "7c33cd0d28526a6a0c5d3b433470901cd8b88704bf41a3b3e8df9637d5fc117f",
+      "r14z-project-harness/references/frontend.md": "124d68ff51bee7107ccc041e926837e638ff07ce9a32d4da70f63f3651accfea",
+      "r14z-project-harness/references/local-project-structure.md": "3ef7c7b8304e0cdc79d24c2dedd786258e8ad5e29d8495a1121f7a2af50969ea",
+      "r14z-project-harness/references/nextjs.md": "02be320a85129e2b47513b93537f9709f41f6fd8c773d9f13b06a1e8dd62aca5",
+      "r14z-project-harness/references/policy-maintenance.md": "655cf52369ddab8c329d2e097786896d0d7202b300b500c7f0b246cb53bc284a",
+      "r14z-project-harness/references/react-stack-preferences.md": "07c3b095213845b1bb5e2cc0f7f522277f482edd7288a5a3e75ddadeae9fc7ab",
+      "r14z-project-harness/scripts/policy-drift.py": "89811411f0b6f65fd45398c9a638d36cf3f3f62e087f8e73765a8e7d58279ea3",
+      "r14z-project-harness/scripts/test-policy-drift.py": "e973a0ba4b22fbcf8f8ab030dc647e03326a288b61f333b08f7980f31a5cbdfc",
+      "r14z-session-recovery/SKILL.md": "9780f50bc08b7c4925e9ae917353c553fc9afb72cb21774a175d6fb8d3d7a24a",
+      "r14z-session-recovery/agents/openai.yaml": "403135ab4f39b73bc62544df499f4cd4118ef53851a6c08cd1152487995e5fc7",
+      "r14z-session-recovery/assets/codex-hooks.json": "ef39ba0e0bcd5414ac48f6eb6c5dc4ee0d9a6cc8a589ace4834d6a62570f5f47",
+      "r14z-session-recovery/references/checkpoints.md": "8575ab48aa73f413f4e6aa42f137bd22c6303d7a45f5562a985d9474f2230392",
+      "r14z-session-recovery/scripts/recovery.py": "1c34ed680a42d0b726d2c41847dfffe374d22dfb08acc17ef25695128f11f36b"
+    },
+    "project_files": {
+      ".agents/settings.yaml": "393fdf11c5300cad689a7eb670918681db17d56b036030914b9cf19d377b56b4",
+      ".gitattributes": "bd7411c4fec9e931c88481a0fa73606eaac1a59e70a7ffa429c19c2d13faba9c",
+      ".github/workflows/branch-policy.yml": "dedb3d6a00a89f5eea1375d10fc7f99d9707eed783e569296ed73f0594ccf6d1",
+      ".husky/commit-msg": "8b0aaa888121980f99ee4aa2e2b4f72a7967a065eccbf82d0d258954e5ebd4b2",
+      ".husky/install.mjs": "b36d28cb9338f29397577902c170e374a09fcc4cd5e63b4a779741f2a88f826d",
+      "AGENTS.md": "99aa29ddccd13b822989f3a9a2e19810a1ccb107fdd2a6d3e21a98c7d62be734",
+      "commitlint.config.js": "3c8cda757bd2b2c4c0f472cf96123ec550dd736c8c1deca65a335b06e344b8e2",
+      "knip.json": "46282282431f722f37b5378476b89d6604912daebcdb124c5d1a463b3e604980",
+      "oxfmt.config.ts": "7ac69d6413ad70e7c120086a05f189c7e67302f23bc59696b62d15e98e84650b",
+      "oxlint.config.ts": "8cef6405f8d87a5e2de529ef8e5472f806fc22eb9658e2170581e8f899bf96d1",
+      "package.json": "641b6dea0a0c3ca109afe558af8ae228ea0d7c9aa5e0c7c1d972c3f9c8f9e5ab",
+      "scripts/branch-policy.py": "7577597239a61eba95b1ea592ffc64544dffb369bc17a49a4e25b091ab2f741f",
+      "stylelint.config.mjs": "3912d7f4433dac778445d3b91f7c107b39c2ce312708ebb802ef662af9459104"
+    },
+    "installed_files": {
+      "branch-policy": "7577597239a61eba95b1ea592ffc64544dffb369bc17a49a4e25b091ab2f741f"
+    }
+  }
+}

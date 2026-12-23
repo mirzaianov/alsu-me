@@ -5,15 +5,15 @@ const responsiveMarqueeSpeeds = {
 } as const;
 
 export const responsiveMarqueeMediaQueries = {
-  desktop: '(width >= 1161px)',
-  mobile: '(width <= 576px)',
-  tablet: '(577px <= width <= 1160px)',
+  desktop: "(width >= 1161px)",
+  mobile: "(width <= 576px)",
+  tablet: "(577px <= width <= 1160px)",
 } as const;
 
-type ResponsiveMarqueeSpeedConditions = {
+interface ResponsiveMarqueeSpeedConditions {
   isDesktop: boolean;
   isTablet: boolean;
-};
+}
 
 export const getResponsiveMarqueeSpeed = ({
   isDesktop,

@@ -1,9 +1,10 @@
-import gsap from 'gsap';
+import { gsap } from "gsap";
+
 import {
   noteFlipBounceEase,
   statSlideBounceEase,
   wordSlideBounceEase,
-} from './hero-highlight-easing';
+} from "./hero-highlight-easing";
 
 const highlightTiming = {
   swapDuration: 1.2,
@@ -19,7 +20,7 @@ const highlightSchedule = {
 
 const highlightSwap = {
   duration: highlightTiming.swapDuration,
-  ease: 'back.inOut(1.35)',
+  ease: "back.inOut(1.35)",
 } as const;
 
 const noteHiddenRotationX = -180;
@@ -31,34 +32,36 @@ const noteFlipHandoffProgress = 0.63;
 const noteFlipHandoffAt = highlightSwap.duration * noteFlipHandoffProgress;
 
 export const heroHighlightMediaQueries = {
-  isMobile: '(width <= 576px)',
-  isTablet: '(577px <= width <= 1160px)',
-  isDesktop: '(width >= 1161px)',
-  reduceMotion: '(prefers-reduced-motion: reduce)',
+  isMobile: "(width <= 576px)",
+  isTablet: "(577px <= width <= 1160px)",
+  isDesktop: "(width >= 1161px)",
+  reduceMotion: "(prefers-reduced-motion: reduce)",
 } as const;
 
-type HeroHighlightTimelineOptions = {
+interface HeroHighlightTimelineOptions {
   reduceMotion: boolean;
   root: HTMLElement;
-};
+}
 
-type SynchronizedSwapConfig = {
+interface SynchronizedSwapConfig {
   at: number;
   incomingNote: HTMLElement;
   label: string;
   outgoingNote: HTMLElement;
   statY: number;
   wordY: number;
-};
+}
 
 const getHeroHighlightElements = (root: HTMLElement) => {
-  const wordTrack = root.querySelector<HTMLElement>('[data-hero-word-track]');
-  const statTrack = root.querySelector<HTMLElement>('[data-hero-stat-track]');
+  const wordTrack = root.querySelector<HTMLElement>("[data-hero-word-track]");
+  const statTrack = root.querySelector<HTMLElement>("[data-hero-stat-track]");
+
   const teacherNote = root.querySelector<HTMLElement>(
-    '[data-hero-note="teacher"]',
+    '[data-hero-note="teacher"]'
   );
+
   const translatorNote = root.querySelector<HTMLElement>(
-    '[data-hero-note="translator"]',
+    '[data-hero-note="translator"]'
   );
 
   if (!wordTrack || !statTrack || !teacherNote || !translatorNote) {
@@ -91,12 +94,8 @@ export const createHeroHighlightTimeline = ({
   const wordItems = gsap.utils.toArray<HTMLElement>(wordTrack.children);
   const statItems = gsap.utils.toArray<HTMLElement>(statTrack.children);
 
-  const initialWord = wordItems[2];
-  const translatorWord = wordItems[1];
-  const resetWord = wordItems[0];
-  const initialStat = statItems[2];
-  const translatorStat = statItems[1];
-  const resetStat = statItems[0];
+  const [resetWord, translatorWord, initialWord] = wordItems;
+  const [resetStat, translatorStat, initialStat] = statItems;
 
   if (
     !initialWord ||
@@ -136,7 +135,7 @@ export const createHeroHighlightTimeline = ({
     defaults: {
       duration: highlightSwap.duration,
       ease: highlightSwap.ease,
-      overwrite: 'auto',
+      overwrite: "auto",
     },
   });
 
@@ -161,7 +160,7 @@ export const createHeroHighlightTimeline = ({
           transformPerspective: 1000,
           zIndex: 1,
         },
-        label,
+        label
       )
       .set(
         outgoingNote,
@@ -171,7 +170,7 @@ export const createHeroHighlightTimeline = ({
           transformPerspective: 1000,
           zIndex: 2,
         },
-        label,
+        label
       )
       .to(wordTrack, { ease: wordSlideBounceEase, y: wordY }, label)
       .to(statTrack, { ease: statSlideBounceEase, y: statY }, label)
@@ -181,7 +180,7 @@ export const createHeroHighlightTimeline = ({
           ease: noteFlipBounceEase,
           rotationX: noteHiddenRotationX,
         },
-        label,
+        label
       )
       .to(
         incomingNote,
@@ -190,21 +189,21 @@ export const createHeroHighlightTimeline = ({
           ease: noteFlipBounceEase,
           rotationX: noteFullRotationX,
         },
-        label,
+        label
       )
       .set(
         incomingNote,
         {
           zIndex: 2,
         },
-        `${label}+=${noteFlipHandoffAt}`,
+        `${label}+=${noteFlipHandoffAt}`
       )
       .set(
         outgoingNote,
         {
           zIndex: 1,
         },
-        `${label}+=${noteFlipHandoffAt}`,
+        `${label}+=${noteFlipHandoffAt}`
       )
       .set(
         outgoingNote,
@@ -213,7 +212,7 @@ export const createHeroHighlightTimeline = ({
           rotationX: noteHiddenRotationX,
           zIndex: 1,
         },
-        `${label}+=${highlightSwap.duration}`,
+        `${label}+=${highlightSwap.duration}`
       )
       .set(
         incomingNote,
@@ -221,18 +220,18 @@ export const createHeroHighlightTimeline = ({
           rotationX: noteVisibleRotationX,
           zIndex: 2,
         },
-        `${label}+=${highlightSwap.duration}`,
+        `${label}+=${highlightSwap.duration}`
       );
   };
 
   timeline.to(
     {},
-    { duration: highlightSchedule.loopDuration, ease: 'none' },
-    0,
+    { duration: highlightSchedule.loopDuration, ease: "none" },
+    0
   );
 
   addSynchronizedSwap({
-    label: 'toTranslator',
+    label: "toTranslator",
     at: highlightSchedule.toTranslatorAt,
     incomingNote: translatorNote,
     outgoingNote: teacherNote,
@@ -241,7 +240,7 @@ export const createHeroHighlightTimeline = ({
   });
 
   addSynchronizedSwap({
-    label: 'toTeacher',
+    label: "toTeacher",
     at: highlightSchedule.toTeacherAt,
     incomingNote: teacherNote,
     outgoingNote: translatorNote,

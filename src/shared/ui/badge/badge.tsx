@@ -1,8 +1,10 @@
-import { clsx } from 'clsx';
-import Image, { type StaticImageData } from 'next/image';
-import styles from './badge.module.css';
+import { clsx } from "clsx";
+import Image from "next/image";
+import type { StaticImageData } from "next/image";
 
-type BadgeProps = {
+import styles from "./badge.module.css";
+
+interface BadgeProps {
   icon: StaticImageData | string;
   type?: string;
   alt: string;
@@ -10,29 +12,32 @@ type BadgeProps = {
   size?: string;
   isReversed?: boolean;
   isAnimated?: boolean;
-};
+}
+
+const isStaticImageData = (
+  icon: StaticImageData | string
+): icon is StaticImageData => typeof icon !== "string";
 
 const Badge = ({
   icon,
   type,
   alt,
-  text = '',
-  size = '',
+  text = "",
+  size = "",
   isReversed = false,
   isAnimated = false,
 }: BadgeProps) => {
-  const isSvgIcon =
-    typeof icon === 'string'
-      ? icon.endsWith('.svg')
-      : icon.src.endsWith('.svg');
+  const isSvgIcon = isStaticImageData(icon)
+    ? icon.src.endsWith(".svg")
+    : icon.endsWith(".svg");
 
   return (
     <div
       className={clsx(
         styles.badge,
-        styles[type || 'primary'],
-        size === 'large' && styles.large,
-        isReversed && styles.reversed,
+        styles[type || "primary"],
+        size === "large" && styles.large,
+        isReversed && styles.reversed
       )}
     >
       <Image

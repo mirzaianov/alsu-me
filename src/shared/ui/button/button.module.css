@@ -5,6 +5,7 @@
   --button-border-width: 0;
   --button-color: var(--text-0);
   --button-bg-hover: var(--primary-10-70);
+
   display: inline-flex;
   width: fit-content;
   height: var(--button-layout-height);
@@ -56,7 +57,7 @@
 }
 
 .button svg path {
-  fill: currentColor;
+  fill: currentcolor;
   transition: fill var(--transition-primary);
 }
 

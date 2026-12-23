@@ -1,23 +1,25 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { clsx } from 'clsx';
-import BrandLogo from '../../shared/ui/brand-logo/brand-logo';
-import SiteNav from '../site-nav/site-nav';
-import MenuToggle from '../menu-toggle/menu-toggle';
-import Button from '../../shared/ui/button/button';
-import MobileMenu from '../mobile-menu/mobile-menu';
-import { primaryBookingAction } from '../../content/ru/common';
-import styles from './site-header.module.css';
+import { Dialog } from "@base-ui/react/dialog";
+import { clsx } from "clsx";
+import { useEffect, useRef, useState } from "react";
+
+import { primaryBookingAction } from "../../content/ru/common";
+import BrandLogo from "../../shared/ui/brand-logo/brand-logo";
+import Button from "../../shared/ui/button/button";
+import MenuToggle from "../menu-toggle/menu-toggle";
+import MobileMenu from "../mobile-menu/mobile-menu";
+import SiteNav from "../site-nav/site-nav";
+
+import styles from "./site-header.module.css";
 
 const headerHideDelta = 8;
 const dockHideTransitionMs = 320;
 
-type HeaderContentProps = {
+interface HeaderContentProps {
   hasAnimatedNavIndicator?: boolean;
   isMenuOpen: boolean;
-};
+}
 
 const HeaderContent = ({
   hasAnimatedNavIndicator = false,
@@ -28,10 +30,7 @@ const HeaderContent = ({
       <BrandLogo />
     </div>
     <div className={clsx(styles.navSlot, styles.desktopNav)}>
-      <SiteNav
-        type="inline"
-        hasAnimatedIndicator={hasAnimatedNavIndicator}
-      />
+      <SiteNav type="inline" hasAnimatedIndicator={hasAnimatedNavIndicator} />
     </div>
     <div className={styles.action}>
       <div className={styles.mobileAction}>
@@ -60,7 +59,8 @@ const SiteHeader = () => {
   const heroReleaseTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(width >= 1161px)');
+    const desktopQuery = window.matchMedia("(width >= 1161px)");
+
     const closeOnDesktop = () => {
       if (desktopQuery.matches) {
         setIsMenuOpen(false);
@@ -68,10 +68,10 @@ const SiteHeader = () => {
     };
 
     closeOnDesktop();
-    desktopQuery.addEventListener('change', closeOnDesktop);
+    desktopQuery.addEventListener("change", closeOnDesktop);
 
     return () => {
-      desktopQuery.removeEventListener('change', closeOnDesktop);
+      desktopQuery.removeEventListener("change", closeOnDesktop);
     };
   }, []);
 
@@ -94,7 +94,7 @@ const SiteHeader = () => {
       clearHeroReleaseTimeout();
 
       const transitionDelay = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
+        "(prefers-reduced-motion: reduce)"
       ).matches
         ? 0
         : dockHideTransitionMs;
@@ -106,7 +106,7 @@ const SiteHeader = () => {
     };
 
     const handleScroll = () => {
-      const dockBoundary = document.getElementById('about');
+      const dockBoundary = document.querySelector<HTMLElement>("#about");
 
       if (!dockBoundary) {
         return;
@@ -124,6 +124,7 @@ const SiteHeader = () => {
         previousScrollYRef.current = currentScrollY;
         isScrollTrackingReadyRef.current = true;
         wasInDockZoneRef.current = isInDockZone;
+
         return;
       }
 
@@ -132,6 +133,7 @@ const SiteHeader = () => {
         setDockbarState(isInDockZone, !isInDockZone);
         previousScrollYRef.current = currentScrollY;
         wasInDockZoneRef.current = isInDockZone;
+
         return;
       }
 
@@ -140,6 +142,7 @@ const SiteHeader = () => {
           setDockbarState(true, true);
           previousScrollYRef.current = currentScrollY;
           wasInDockZoneRef.current = false;
+
           return;
         }
 
@@ -148,12 +151,14 @@ const SiteHeader = () => {
           previousScrollYRef.current = currentScrollY;
           wasInDockZoneRef.current = false;
           releaseDockToHero();
+
           return;
         }
 
         setDockbarState(false, true);
         previousScrollYRef.current = currentScrollY;
         wasInDockZoneRef.current = false;
+
         return;
       }
 
@@ -163,6 +168,7 @@ const SiteHeader = () => {
         setDockbarState(true, false);
         previousScrollYRef.current = currentScrollY;
         wasInDockZoneRef.current = true;
+
         return;
       }
 
@@ -170,11 +176,13 @@ const SiteHeader = () => {
         setDockbarState(true, true);
         previousScrollYRef.current = currentScrollY;
         wasInDockZoneRef.current = true;
+
         return;
       }
 
       if (Math.abs(scrollDelta) < headerHideDelta) {
         wasInDockZoneRef.current = true;
+
         return;
       }
 
@@ -184,11 +192,11 @@ const SiteHeader = () => {
     };
 
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       clearHeroReleaseTimeout();
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, [isMenuOpen]);
 
@@ -196,10 +204,7 @@ const SiteHeader = () => {
   const isHeroHeaderInteractive = !isDockbarActive;
 
   return (
-    <Dialog.Root
-      open={isMenuOpen}
-      onOpenChange={(open) => setIsMenuOpen(open)}
-    >
+    <Dialog.Root open={isMenuOpen} onOpenChange={(open) => setIsMenuOpen(open)}>
       <header
         id="header"
         className={styles.header}
@@ -214,17 +219,14 @@ const SiteHeader = () => {
         className={clsx(
           styles.shell,
           styles.dockbar,
-          isDockbarHidden && styles.hidden,
+          isDockbarHidden && styles.hidden
         )}
         data-site-dockbar
         aria-hidden={isDockbarInteractive ? undefined : true}
         inert={isDockbarInteractive ? undefined : true}
         onFocusCapture={() => setIsDockbarHidden(false)}
       >
-        <HeaderContent
-          hasAnimatedNavIndicator
-          isMenuOpen={isMenuOpen}
-        />
+        <HeaderContent hasAnimatedNavIndicator isMenuOpen={isMenuOpen} />
       </div>
       <MobileMenu isFixed={isDockbarActive}>
         <SiteNav

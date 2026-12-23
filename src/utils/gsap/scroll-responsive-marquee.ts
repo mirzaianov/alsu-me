@@ -1,6 +1,6 @@
-import gsap from 'gsap';
-import { Observer } from 'gsap/Observer';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from "gsap";
+import { Observer } from "gsap/Observer";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export const MARQUEE_NORMAL_TIME_SCALE = 1;
 
@@ -23,8 +23,10 @@ const REVERSE_LOOP_OFFSET_MULTIPLIER = 100;
 const isElementVisibleInViewport = (element: Element) => {
   const { bottom, height, left, right, top, width } =
     element.getBoundingClientRect();
+
   const viewportHeight =
     window.innerHeight || document.documentElement.clientHeight;
+
   const viewportWidth =
     window.innerWidth || document.documentElement.clientWidth;
 
@@ -38,7 +40,7 @@ const isElementVisibleInViewport = (element: Element) => {
   );
 };
 
-type ScrollResponsiveMarqueeOptions = {
+interface ScrollResponsiveMarqueeOptions {
   animation: gsap.core.Animation;
   controller?: MarqueeTimeScaleController;
   gestureReleaseDuration?: number;
@@ -51,18 +53,18 @@ type ScrollResponsiveMarqueeOptions = {
   settleDelay?: number;
   settleDuration?: number;
   velocityForMaxBoost?: number;
-};
+}
 
-type GestureResponsiveMarqueeOptions = {
+interface GestureResponsiveMarqueeOptions {
   controller: MarqueeTimeScaleController;
   getPixelsPerSecond: () => number;
   maxReleaseTimeScale?: number;
   minReleaseTimeScale?: number;
   onGestureControlChange?: (isActive: boolean) => void;
   target: Element;
-};
+}
 
-type ViewportPausedAnimationOptions = {
+interface ViewportPausedAnimationOptions {
   animation: gsap.core.Animation;
   delayedPaused?: () => boolean;
   interactionPauseDelay?: number;
@@ -73,12 +75,13 @@ type ViewportPausedAnimationOptions = {
   isPaused?: () => boolean;
   normalTimeScale?: number;
   trigger: Element;
-};
+}
 
 type MarqueeDirection = -1 | 1;
-type GestureAxis = 'x' | 'y' | null;
 
-type ReleaseVelocityOptions = {
+type GestureAxis = "x" | "y" | null;
+
+interface ReleaseVelocityOptions {
   direction: MarqueeDirection;
   duration?: number;
   holdDuration?: number;
@@ -87,21 +90,21 @@ type ReleaseVelocityOptions = {
   onComplete?: () => void;
   pixelsPerSecond: number;
   velocity: number;
-};
+}
 
-type GesturePositionSample = {
+interface GesturePositionSample {
   time: number;
   x: number;
-};
+}
 
-type MarqueeTimeScaleController = {
+interface MarqueeTimeScaleController {
   applyVelocity: (direction: MarqueeDirection, velocity: number) => void;
   hold: () => void;
   kill: () => void;
   releaseWithVelocity: (options: ReleaseVelocityOptions) => void;
   seekByPixels: (deltaX: number, pixelsPerSecond: number) => void;
   settleToDirection: (direction: MarqueeDirection) => void;
-};
+}
 
 const getScrollTimeScale = ({
   maxTimeScale,
@@ -122,8 +125,8 @@ const getScrollTimeScale = ({
       velocityForMaxBoost,
       normalTimeScale,
       maxTimeScale,
-      velocity,
-    ),
+      velocity
+    )
   );
 
 const getPointerTimeScale = ({
@@ -145,16 +148,16 @@ const getPointerTimeScale = ({
 
   const clampTimeScale = gsap.utils.clamp(
     Math.max(normalTimeScale, minTimeScale),
-    maxTimeScale,
+    maxTimeScale
   );
 
   return clampTimeScale(Math.abs(velocity) / pixelsPerSecond);
 };
 
 export const keepMarqueeLoopingInReverse = (timeline: gsap.core.Timeline) => {
-  timeline.eventCallback('onReverseComplete', () => {
+  timeline.eventCallback("onReverseComplete", () => {
     timeline.totalTime(
-      timeline.rawTime() + timeline.duration() * REVERSE_LOOP_OFFSET_MULTIPLIER,
+      timeline.rawTime() + timeline.duration() * REVERSE_LOOP_OFFSET_MULTIPLIER
     );
   });
 };
@@ -164,8 +167,8 @@ export const createViewportPausedAnimation = ({
   delayedPaused,
   interactionPauseDelay = DEFAULT_INTERACTION_PAUSE_DELAY,
   interactionPauseDuration = DEFAULT_INTERACTION_PAUSE_DURATION,
-  interactionPauseEnterEase = 'power2.in',
-  interactionPauseExitEase = 'power2.out',
+  interactionPauseEnterEase = "power2.in",
+  interactionPauseExitEase = "power2.out",
   isDelayedPauseSuppressed,
   isPaused,
   normalTimeScale = MARQUEE_NORMAL_TIME_SCALE,
@@ -173,7 +176,7 @@ export const createViewportPausedAnimation = ({
 }: ViewportPausedAnimationOptions) => {
   let isInView = isElementVisibleInViewport(trigger);
   let isInteractionPauseActive = false;
-  let interactionPauseTarget: 'paused' | 'playing' | null = null;
+  let interactionPauseTarget: "paused" | "playing" | null = null;
   let interactionResumeTimeScale = normalTimeScale;
   let interactionPauseCall: gsap.core.Tween | null = null;
   let interactionPauseTween: gsap.core.Tween | null = null;
@@ -194,17 +197,18 @@ export const createViewportPausedAnimation = ({
   };
 
   const startDelayedInteractionPause = () => {
-    if (interactionPauseTarget === 'paused') {
+    if (interactionPauseTarget === "paused") {
       return;
     }
 
-    interactionPauseTarget = 'paused';
+    interactionPauseTarget = "paused";
     clearInteractionPauseCall();
     clearInteractionPauseTween();
 
     if (animation.paused() && !isInteractionPauseActive) {
       isInteractionPauseActive = true;
       interactionResumeTimeScale = normalTimeScale;
+
       return;
     }
 
@@ -225,11 +229,7 @@ export const createViewportPausedAnimation = ({
         onComplete: () => {
           interactionPauseTween = null;
 
-          if (
-            isInView &&
-            !Boolean(isPaused?.()) &&
-            Boolean(delayedPaused?.())
-          ) {
+          if (isInView && !isPaused?.() && Boolean(delayedPaused?.())) {
             animation.paused(true);
           }
         },
@@ -240,17 +240,18 @@ export const createViewportPausedAnimation = ({
   };
 
   const resumeFromInteractionPause = () => {
-    if (interactionPauseTarget === 'playing') {
+    if (interactionPauseTarget === "playing") {
       return;
     }
 
-    interactionPauseTarget = 'playing';
+    interactionPauseTarget = "playing";
     clearInteractionPauseCall();
     clearInteractionPauseTween();
 
     if (!isInteractionPauseActive) {
       animation.paused(false);
       interactionPauseTarget = null;
+
       return;
     }
 
@@ -274,29 +275,35 @@ export const createViewportPausedAnimation = ({
 
   const sync = () => {
     const isImmediatelyPaused = !isInView || Boolean(isPaused?.());
+
     const isDelayedInteractionPaused =
-      Boolean(delayedPaused?.()) && !Boolean(isDelayedPauseSuppressed?.());
+      Boolean(delayedPaused?.()) && !isDelayedPauseSuppressed?.();
 
     if (isImmediatelyPaused) {
       clearInteractionPauseControls();
+
       if (!isDelayedInteractionPaused) {
         isInteractionPauseActive = false;
         interactionPauseTarget = null;
       }
+
       animation.paused(true);
+
       return;
     }
 
-    if (Boolean(isDelayedPauseSuppressed?.())) {
+    if (isDelayedPauseSuppressed?.()) {
       clearInteractionPauseControls();
       isInteractionPauseActive = false;
       interactionPauseTarget = null;
       animation.paused(false);
+
       return;
     }
 
     if (isDelayedInteractionPaused) {
       startDelayedInteractionPause();
+
       return;
     }
 
@@ -311,9 +318,9 @@ export const createViewportPausedAnimation = ({
   let viewportObserver: IntersectionObserver | null = null;
   let viewportTrigger: ScrollTrigger | null = null;
 
-  if ('IntersectionObserver' in window) {
+  if ("IntersectionObserver" in window) {
     viewportObserver = new IntersectionObserver((entries) => {
-      const entry = entries[entries.length - 1];
+      const entry = entries.at(-1);
 
       if (!entry) {
         return;
@@ -324,14 +331,14 @@ export const createViewportPausedAnimation = ({
     viewportObserver.observe(trigger);
   } else {
     viewportTrigger = ScrollTrigger.create({
-      end: 'bottom top',
+      end: "bottom top",
       onRefresh: () => {
         setInView(isElementVisibleInViewport(trigger));
       },
       onToggle: () => {
         setInView(isElementVisibleInViewport(trigger));
       },
-      start: 'top bottom',
+      start: "top bottom",
       trigger,
     });
   }
@@ -341,8 +348,8 @@ export const createViewportPausedAnimation = ({
   return {
     isActive: () =>
       isInView &&
-      !Boolean(isPaused?.()) &&
-      (!Boolean(delayedPaused?.()) || Boolean(isDelayedPauseSuppressed?.())) &&
+      !isPaused?.() &&
+      (!delayedPaused?.() || Boolean(isDelayedPauseSuppressed?.())) &&
       !isInteractionPauseActive &&
       interactionPauseTarget === null,
     kill: () => {
@@ -365,7 +372,7 @@ export const createMarqueeTimeScaleController = ({
   settleDelay = DEFAULT_SETTLE_DELAY,
   settleDuration = DEFAULT_SETTLE_DURATION,
   velocityForMaxBoost = DEFAULT_SCROLL_VELOCITY_FOR_MAX_BOOST,
-}: Omit<ScrollResponsiveMarqueeOptions, 'controller'>) => {
+}: Omit<ScrollResponsiveMarqueeOptions, "controller">) => {
   let isGestureReleaseActive = false;
   let settledTimeScale = normalTimeScale;
   let timeScaleTween: gsap.core.Animation | null = null;
@@ -379,7 +386,7 @@ export const createMarqueeTimeScaleController = ({
   const tweenTimeScale = (
     timeScale: number,
     duration: number,
-    ease = 'power2.out',
+    ease = "power2.out"
   ) => {
     timeScaleTween?.kill();
     timeScaleTween = gsap.to(animation, {
@@ -433,7 +440,7 @@ export const createMarqueeTimeScaleController = ({
 
     animation.time(
       gsap.utils.wrap(0, duration, animation.time() - deltaX / pixelsPerSecond),
-      true,
+      true
     );
   };
 
@@ -477,7 +484,7 @@ export const createMarqueeTimeScaleController = ({
       .to({}, { duration: holdDuration })
       .to(releaseState, {
         duration,
-        ease: 'sine.out',
+        ease: "sine.out",
         onUpdate: () => {
           animation.timeScale(releaseState.timeScale);
         },
@@ -538,7 +545,7 @@ export const createScrollResponsiveMarquee = ({
   let previousScrollPosition = window.scrollY;
 
   const scrollTrigger = ScrollTrigger.create({
-    end: 'max',
+    end: "max",
     onRefresh: (self) => {
       previousScrollPosition = self.scroll();
     },
@@ -560,7 +567,7 @@ export const createScrollResponsiveMarquee = ({
 
       timeScaleController.applyVelocity(
         scrollDirection,
-        Math.abs(self.getVelocity()),
+        Math.abs(self.getVelocity())
       );
     },
     start: 0,
@@ -568,6 +575,7 @@ export const createScrollResponsiveMarquee = ({
 
   return () => {
     scrollTrigger.kill();
+
     if (!controller) {
       timeScaleController.kill();
     }
@@ -614,12 +622,12 @@ export const createGestureResponsiveMarquee = ({
     const now = performance.now();
 
     gesturePositionSamples = gesturePositionSamples.filter(
-      (sample) => now - sample.time <= POINTER_RELEASE_SAMPLE_WINDOW,
+      (sample) => now - sample.time <= POINTER_RELEASE_SAMPLE_WINDOW
     );
 
-    const firstSample = gesturePositionSamples[0];
-    const lastSample =
-      gesturePositionSamples[gesturePositionSamples.length - 1];
+    const [firstSample] = gesturePositionSamples;
+
+    const lastSample = gesturePositionSamples.at(-1);
 
     if (!firstSample || !lastSample || firstSample === lastSample) {
       return gestureVelocity;
@@ -645,11 +653,11 @@ export const createGestureResponsiveMarquee = ({
         Math.abs(self.deltaY) >
           Math.abs(self.deltaX) * POINTER_HORIZONTAL_INTENT_RATIO
       ) {
-        gestureAxis = 'y';
+        gestureAxis = "y";
       }
     },
     onChangeX: (self) => {
-      if (gestureAxis === 'y') {
+      if (gestureAxis === "y") {
         return;
       }
 
@@ -661,7 +669,7 @@ export const createGestureResponsiveMarquee = ({
         return;
       }
 
-      gestureAxis = 'x';
+      gestureAxis = "x";
 
       if (!isDragging) {
         isDragging = true;
@@ -672,6 +680,7 @@ export const createGestureResponsiveMarquee = ({
       gestureDirection = self.deltaX < 0 ? 1 : -1;
       const now = performance.now();
       const sampleDuration = (now - gestureLastSampleAt) / 1000;
+
       const sampleVelocity =
         sampleDuration > 0 ? Math.abs(self.deltaX) / sampleDuration : 0;
 
@@ -680,7 +689,7 @@ export const createGestureResponsiveMarquee = ({
       gestureVelocity = sampleVelocity || Math.abs(self.velocityX);
       gesturePositionSamples.push({ time: now, x: gestureOffsetX });
       gesturePositionSamples = gesturePositionSamples.filter(
-        (sample) => now - sample.time <= POINTER_RELEASE_SAMPLE_WINDOW,
+        (sample) => now - sample.time <= POINTER_RELEASE_SAMPLE_WINDOW
       );
       controller.seekByPixels(self.deltaX, getPixelsPerSecond());
     },
@@ -693,6 +702,7 @@ export const createGestureResponsiveMarquee = ({
       if (!gestureDirection) {
         resetGestureState();
         setGestureControlActive(false);
+
         return;
       }
 
@@ -714,7 +724,7 @@ export const createGestureResponsiveMarquee = ({
     },
     target,
     tolerance: POINTER_MOVEMENT_MINIMUM,
-    type: 'touch,pointer',
+    type: "touch,pointer",
   });
 
   return () => {

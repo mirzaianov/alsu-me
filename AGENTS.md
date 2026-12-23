@@ -16,6 +16,11 @@ Before changing code, read:
 - Tracked session state lives in `docs/state/recovery.json` and `docs/state/recovery.previous.json`; do not create parallel summary files or session archives under `docs/state/`.
 - A failed required checkpoint save stops further edits until repaired and read back cleanly.
 
+## Policy Maintenance
+
+- After recovering session state at agent startup, run the read-only `r14z-project-harness` policy check against `.agents/r14z-policy.json` (`policy-drift.py --root . check`).
+- `.agents/settings.yaml` sets `r14z_policy_maintenance: automatic_prepare`, which authorizes preparing updates to already-adopted policies declared in `.agents/r14z-policy.json`. Staging, commits, branch mutations, and adopting new workflows retain separate explicit approvals.
+
 ## Tech Baseline
 
 - Runtime: Node.js `26.15.0` from `.nvmrc`
@@ -24,11 +29,23 @@ Before changing code, read:
 - Language: TypeScript for app source and Next config
 - Styling: CSS Modules plus global CSS in `app/globals.css` and shared global style files in `src/styles`
 - Main checks:
-  - `pnpm typecheck`
-  - `pnpm lint`
-  - `pnpm check:unused`
+  - `pnpm check` (`typecheck`, `lint`, `lint:css`, `format:check`, `check:unused`)
+  - `pnpm format` (Oxfmt write mode)
   - `pnpm build`
 - Do not run Playwright or browser E2E automation unless the user directly asks for it.
+
+## Coding Standards
+
+- Follow this repository's language, naming, and architecture conventions. Use clear names, direct control flow, and the smallest maintainable change.
+- Reuse existing code before adding abstractions or dependencies. Keep types and contracts explicit where the language supports them.
+- Validate untrusted inputs at boundaries. Preserve meaningful error handling, cleanup, compatibility, security, data integrity, and accessible interactions.
+- Verify changed behavior with focused checks appropriate to its risk. Explain justified tradeoffs and any verification gaps.
+
+When available, use the `r14z-project-harness` skill's `coding-standards` reference for additional guidance.
+
+## Task Tracking
+
+For persistent local tasks when needed beyond external `KAN-*` issue tracking, use `r14z-task-tracker` when available. Reconcile existing trackers before converting approved plans; preserve task IDs and verified work. Resume and checkpoint progress in the owning task, and link IDs from project recovery records. Task status does not authorize commits or merges.
 
 ## Working Rules
 

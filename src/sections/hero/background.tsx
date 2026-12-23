@@ -1,13 +1,11 @@
-import styles from './background.module.css';
+import styles from "./background.module.css";
 
-const Background = () => {
-  return (
-    <div className={styles.heroBackground}>
-      <div className={styles.first}></div>
-      <div className={styles.second}></div>
-      <div className={styles.third}></div>
-    </div>
-  );
-};
+const Background = () => (
+  <div className={styles.heroBackground}>
+    <div className={styles.first} />
+    <div className={styles.second} />
+    <div className={styles.third} />
+  </div>
+);
 
 export default Background;

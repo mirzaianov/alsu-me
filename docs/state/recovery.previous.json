@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 1,
+  "revision": 3,
   "owner": "agy-1a68da2d",
-  "turn_id": "turn-3",
+  "turn_id": "turn-5",
   "checkout": {
     "git": true,
     "branch": "chore/KAN-174-dependabot",
-    "head": "3b9edc5cc7e37200a8c7553ad843f17a11c2f532"
+    "head": "bc9419ff8c7af25f37f327ced3b3a5721e316969"
   },
   "input_fingerprint": {
-    "digest": "fdd5a0fc15a379df2c45678ce71e6902d5554579478e030c1e0a384126963ed3",
+    "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369",
     "scope": "git:project-inputs",
     "excluded": [
       "docs/state/recovery.json",
@@ -20,16 +20,17 @@
     ]
   },
   "inline": {
-    "goal": "Migrate to session recovery, adopt R14Z branch preset, and add Knip",
-    "completed": [
-      "Created canonical docs/ files preserving legacy state facts"
-    ],
     "remaining": [
-      "Retire legacy .agents/project-files and update AGENTS.md and settings.yaml",
-      "Install scripts/branch-policy.py, .github/workflows/branch-policy.yml, and local native hooks",
-      "Install and configure Knip and verify failure behavior",
-      "Run full probes and project checks"
+      "Update GitHub repo merge settings and Protect Develop/Main rulesets",
+      "Migrate ESLint+Prettier to Oxlint+Oxfmt via Ultracite presets and anti-slop",
+      "Add Stylelint and local check/format:check aggregate scripts",
+      "Adopt .agents/r14z-policy.json startup policy maintenance and AGENTS.md sections",
+      "Run full verification, failure probes, policy baseline, and closeout checkpoint"
     ],
-    "next_action": "Verify recovery readback, retire legacy summaries, adopt branch preset, and add Knip"
+    "goal": "Adopt startup policy maintenance, GitHub host settings, Oxlint+Oxfmt (Ultracite), Stylelint, check aggregate, and AGENTS coding/task guidance",
+    "completed": [
+      "Recovered revision 2 checkpoint and inspected tool versions and GitHub rulesets"
+    ],
+    "next_action": "Update GitHub repo and rulesets then migrate to Oxlint/Oxfmt and Stylelint"
   }
 }

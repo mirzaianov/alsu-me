@@ -46,6 +46,7 @@
 
 .bottom {
   --stack-gap: var(--l);
+
   width: 100%;
 }
 
@@ -59,11 +60,13 @@
 .copy {
   --cluster-gap: var(--xs);
   --cluster-row-gap: var(--2xs);
+
   align-items: flex-start;
 }
 
 .credit {
   --cluster-gap: var(--xs);
+
   align-items: flex-start;
 }
 

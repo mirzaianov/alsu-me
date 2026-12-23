@@ -14,12 +14,14 @@ Browser-dependent behavior is isolated in client components for header/nav state
 - pnpm `12.8.1` is pinned via `packageManager` and `engines.pnpm >=12.8.1`, locked by `pnpm-lock.yaml`, and enforced by `scripts/ensure-pnpm.js` on `preinstall` (accepting pnpm user agents, Corepack's pnpm `.mjs` entrypoint, and Vercel's install environment).
 - `pnpm-workspace.yaml` enforces `minimumReleaseAge: 10080` (7 days) and version-scoped `allowBuilds` for `sharp@0.34.5` and `unrs-resolver@1.12.2`.
 - Next.js 16 with `next.config.ts` typed by TypeScript, React 19, and strict TypeScript.
-- TypeScript 7 (`@typescript/native` npm alias) supplies `tsc`, while `typescript` aliases `@typescript/typescript6` for tools that import the compiler API (such as `typescript-eslint`). `pnpm typecheck` runs `next typegen && tsc --noEmit`; `next-env.d.ts` is gitignored because Next regenerates it across dev/build/typegen contexts.
-- ESLint 10 flat config (`eslint.config.js`) uses `@eslint/compat` to wrap Next Core Web Vitals and TypeScript configs alongside React, hooks, import, JSX accessibility, and Prettier rules.
-- Prettier (`.prettierrc`) and `.gitattributes` enforce LF line endings across tracked text files, with binary rules for images and fonts.
+- TypeScript 7 (`@typescript/native` npm alias) supplies `tsc`, while `typescript` aliases `@typescript/typescript6` for tools that import the compiler API. `pnpm typecheck` runs `next typegen && tsc --noEmit` targeting `ES2023`; `next-env.d.ts` is gitignored because Next regenerates it across dev/build/typegen contexts.
+- Oxlint (`1.98.0`) + Ultracite (`8.3.2`) in `oxlint.config.ts` enforce `core`, `react`, `next`, and all bundled `anti-slop` rules at error (`pnpm lint`).
+- Oxfmt (`0.83.0`) + Ultracite (`ultracite/oxfmt`) in `oxfmt.config.ts` and `.gitattributes` enforce consistent formatting, sorted imports/package manifest, and LF line endings (`pnpm format`, `pnpm format:check`), excluding `docs/state/**` so `recovery.py` retains ownership of compact recovery JSON.
+- Stylelint (`18.2.0`) + `stylelint-config-standard` (`41.1.0`) in `stylelint.config.mjs` lint all `**/*.css` files (`pnpm lint:css`), preserving CSS Modules camelCase class/keyframe names, `--2xs`/`--2xl` size tokens, exact OKLCH decimal precision, Safari `-webkit-*` prefixes, `:global`, and camelCase `--animation-*` custom property values.
 - Varlock + `@varlock/keepass-plugin` manage local dev env variables through commit-safe `.env.schema` (with `KP_DB_PATH`, `KP_PASSWORD`, and `ALLOWED_DEV_ORIGINS` marked `@sensitive`) and gitignored `.env.local`; `pnpm dev` runs through `varlock run --`.
 - Husky v9 and commitlint enforce commit messages through `.husky/install.mjs` (`pnpm run prepare`), `.husky/commit-msg`, and `commitlint.config.js` (rejecting `TT-*` scopes, matching branch commit codes, and keeping standard `defaultIgnores`).
-- R14Z branch and merge controls are enforced locally through `scripts/branch-policy.py` (native Git hooks installed via `python scripts/branch-policy.py install --mode hosted --remote origin`) and in GitHub Actions through `.github/workflows/branch-policy.yml` (`branch-policy` PR route check and `hotfix-sync` check).
+- R14Z branch and merge controls are enforced locally through `scripts/branch-policy.py` (native Git hooks installed via `python scripts/branch-policy.py install --mode hosted --remote origin`), in GitHub Actions through `.github/workflows/branch-policy.yml` (`branch-policy` PR route check and `hotfix-sync` check), and on GitHub (`Protect Develop` and `Protect Main` rulesets requiring `branch-policy` with merge commits only, plus strict up-to-date on `main`).
+- Startup policy maintenance is opted in via `.agents/r14z-policy.json` and `r14z_policy_maintenance: automatic_prepare` in `.agents/settings.yaml`.
 
 ## Component Structure And Content Boundary
 
@@ -77,8 +79,11 @@ Section anchor ids follow section concepts (`id="pricing"`, `id="contact"`). Nor
 
 ## Build And Quality
 
-- `pnpm typecheck`: runs `next typegen && tsc --noEmit` with TypeScript 7 (`@typescript/native`) and the Next TypeScript plugin.
-- `pnpm lint`: runs `eslint . --max-warnings 0` (ESLint 10 flat config with Next Core Web Vitals, TypeScript, React, hooks, import, accessibility, and Prettier).
-- `pnpm check:unused`: runs `knip` (pinned in `package.json` / `pnpm-lock.yaml`, Node `>=22.12.0` prerequisite satisfied by `.nvmrc` `26.15.0`) to detect unused files, exports, types, and dependencies beyond ordinary typecheck/lint checks. Uses Knip's Next.js, TypeScript, ESLint, commitlint, and Husky auto-detected entry points (`app/**`, `next.config.ts`, `eslint.config.js`, `commitlint.config.js`, `.husky/**`, `scripts/ensure-pnpm.js`). `knip.json` has one justified exclusion: `ignoreDependencies: ["postcss"]`, retained as an explicit Dependabot security pin paired with the `pnpm-workspace.yaml` override and consumed indirectly by Next.js.
+- `pnpm check`: local non-writing aggregate running `pnpm typecheck && pnpm lint && pnpm lint:css && pnpm format:check && pnpm check:unused`.
+- `pnpm typecheck`: runs `next typegen && tsc --noEmit` with TypeScript 7 (`@typescript/native`, `ES2023` target/lib) and the Next TypeScript plugin.
+- `pnpm lint`: runs `oxlint --deny-warnings` with Ultracite `core`, `react`, `next`, and `anti-slop` presets (`oxlint@1.98.0`, `ultracite@8.3.2` pinned in `package.json` / `pnpm-lock.yaml`).
+- `pnpm lint:css`: runs `stylelint "**/*.css"` (`stylelint@18.2.0`, `stylelint-config-standard@41.1.0` pinned in `package.json` / `pnpm-lock.yaml`, Node `>=26.0.0`).
+- `pnpm format` / `pnpm format:check`: runs `oxfmt` / `oxfmt --check` with `ultracite/oxfmt` and `endOfLine: "lf"` (`oxfmt@0.83.0` pinned in `package.json` / `pnpm-lock.yaml`).
+- `pnpm check:unused`: runs `knip` (`knip@6.56.2` pinned in `package.json` / `pnpm-lock.yaml`, Node `>=22.12.0` prerequisite satisfied by `.nvmrc` `26.15.0`) to detect unused files, exports, types, and dependencies beyond ordinary typecheck/lint checks. Uses Knip's Next.js, TypeScript, Oxlint, commitlint, and Husky auto-detected entry points. `knip.json` has one justified exclusion: `ignoreDependencies: ["postcss"]`, retained as an explicit Dependabot security pin paired with the `pnpm-workspace.yaml` override and consumed indirectly by Next.js.
 - `pnpm build`: runs `next build` and verifies `/` prerenders as static content.
-- No automated test runner is configured.
+- Deferred external non-Node checkers (not installed on PATH): `osv-scanner`, `betterleaks`, `rumdl`, `typos`, `agnix`, `jactionlint`, and `zizmor`. No automated test runner is configured.

@@ -3,13 +3,19 @@ project:
   type: frontend
   canonical_state_dir: docs/state
 
+r14z_policy_maintenance: automatic_prepare
+
 runtime:
   node: "26.15.0"
   package_manager: pnpm
 
 commands:
+  check: pnpm check
   typecheck: pnpm typecheck
   lint: pnpm lint
+  lint_css: pnpm lint:css
+  format: pnpm format
+  format_check: pnpm format:check
   check_unused: pnpm check:unused
   build: pnpm build
   dev: pnpm dev
@@ -23,4 +29,3 @@ privacy:
     - .npm-cache/
     - .pnpm-cache/
     - .pnpm-store/
-

@@ -1,17 +1,16 @@
-'use client';
+"use client";
+
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { Observer } from "gsap/Observer";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { FocusEvent, PointerEvent as ReactPointerEvent } from "react";
 
 import {
-  useEffect,
-  useRef,
-  useState,
-  type FocusEvent,
-  type PointerEvent as ReactPointerEvent,
-} from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { Observer } from 'gsap/Observer';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import TestimonialRow from './testimonial-row';
+  getResponsiveMarqueeSpeed,
+  responsiveMarqueeMediaQueries,
+} from "../../utils/gsap/responsive-marquee-speed";
 import {
   createGestureResponsiveMarquee,
   createMarqueeTimeScaleController,
@@ -19,25 +18,24 @@ import {
   createViewportPausedAnimation,
   keepMarqueeLoopingInReverse,
   MARQUEE_NORMAL_TIME_SCALE,
-} from '../../utils/gsap/scroll-responsive-marquee';
-import {
-  getResponsiveMarqueeSpeed,
-  responsiveMarqueeMediaQueries,
-} from '../../utils/gsap/responsive-marquee-speed';
-import styles from './testimonial-carousel.module.css';
-import rowStyles from './testimonial-row.module.css';
+} from "../../utils/gsap/scroll-responsive-marquee";
+import TestimonialRow from "./testimonial-row";
+
+import styles from "./testimonial-carousel.module.css";
+import rowStyles from "./testimonial-row.module.css";
 
 const testimonialGestureMaxReleaseTimeScale = 96;
 const testimonialDialogCloseHoverSyncDelayMs = 180;
 
-type PointerPosition = {
+interface PointerPosition {
   pointerType: string;
   x: number;
   y: number;
-};
+}
+
 type PointerPositionEvent = Pick<
   PointerEvent,
-  'clientX' | 'clientY' | 'pointerType'
+  "clientX" | "clientY" | "pointerType"
 >;
 
 gsap.registerPlugin(useGSAP, Observer, ScrollTrigger);
@@ -63,19 +61,19 @@ const TestimonialCarousel = () => {
     closeHoverSyncTimeoutRef.current = null;
   };
 
-  const updatePointerPosition = (event: PointerPositionEvent) => {
+  const updatePointerPosition = useCallback((event: PointerPositionEvent) => {
     lastPointerPositionRef.current = {
       pointerType: event.pointerType,
       x: event.clientX,
       y: event.clientY,
     };
-  };
+  }, []);
 
   const isPointerOverCarousel = () => {
     const pointerPosition = lastPointerPositionRef.current;
     const root = rootRef.current;
 
-    if (!pointerPosition || !root || pointerPosition.pointerType === 'touch') {
+    if (!pointerPosition || !root || pointerPosition.pointerType === "touch") {
       return false;
     }
 
@@ -92,7 +90,7 @@ const TestimonialCarousel = () => {
   const pauseForHover = (event: ReactPointerEvent<HTMLDivElement>) => {
     updatePointerPosition(event);
 
-    if (event.pointerType === 'touch') {
+    if (event.pointerType === "touch") {
       return;
     }
 
@@ -106,8 +104,9 @@ const TestimonialCarousel = () => {
   const syncHoverPause = (event: ReactPointerEvent<HTMLDivElement>) => {
     updatePointerPosition(event);
 
-    if (event.pointerType === 'touch') {
+    if (event.pointerType === "touch") {
       setIsHoverPaused(false);
+
       return;
     }
 
@@ -137,7 +136,7 @@ const TestimonialCarousel = () => {
     }
 
     window.requestAnimationFrame(() => {
-      setIsFocusPaused(focusedElement.matches(':focus-visible'));
+      setIsFocusPaused(focusedElement.matches(":focus-visible"));
     });
   };
 
@@ -164,7 +163,7 @@ const TestimonialCarousel = () => {
 
       const rows = gsap.utils.toArray<HTMLElement>(
         `.${rowStyles.testimonialCardsRow}`,
-        root,
+        root
       );
 
       if (rows.length === 0) {
@@ -183,7 +182,7 @@ const TestimonialCarousel = () => {
         const timeline = gsap
           .timeline({
             repeat: -1,
-            defaults: { ease: 'none' },
+            defaults: { ease: "none" },
           })
           .to(
             rows,
@@ -191,7 +190,7 @@ const TestimonialCarousel = () => {
               duration: carouselDuration,
               xPercent: -100,
             },
-            0,
+            0
           );
 
         keepMarqueeLoopingInReverse(timeline);
@@ -203,6 +202,7 @@ const TestimonialCarousel = () => {
         const timeScaleController = createMarqueeTimeScaleController({
           animation: timeline,
         });
+
         const viewportAnimation = createViewportPausedAnimation({
           animation: timeline,
           delayedPaused: () => isHoverPausedRef.current,
@@ -210,6 +210,7 @@ const TestimonialCarousel = () => {
           isPaused: () => isImmediateCarouselPausedRef.current,
           trigger: root,
         });
+
         syncTimelinePausedRef.current = viewportAnimation.sync;
 
         const cleanupScrollResponsiveMarquee = createScrollResponsiveMarquee({
@@ -217,6 +218,7 @@ const TestimonialCarousel = () => {
           controller: timeScaleController,
           isActive: viewportAnimation.isActive,
         });
+
         const cleanupGestureResponsiveMarquee = createGestureResponsiveMarquee({
           controller: timeScaleController,
           getPixelsPerSecond: () => pixelsPerSecond,
@@ -238,6 +240,7 @@ const TestimonialCarousel = () => {
         return () => {
           cleanupResponsiveControls();
           timeline.kill();
+
           if (syncTimelinePausedRef.current === viewportAnimation.sync) {
             syncTimelinePausedRef.current = null;
           }
@@ -249,14 +252,12 @@ const TestimonialCarousel = () => {
           isDesktop: responsiveMarqueeMediaQueries.desktop,
           isMobile: responsiveMarqueeMediaQueries.mobile,
           isTablet: responsiveMarqueeMediaQueries.tablet,
-          reduceMotion: '(prefers-reduced-motion: reduce)',
+          reduceMotion: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
-          const { isDesktop, isTablet, reduceMotion } = context.conditions as {
-            isDesktop: boolean;
-            isTablet: boolean;
-            reduceMotion: boolean;
-          };
+          const isDesktop = Boolean(context.conditions?.isDesktop);
+          const isTablet = Boolean(context.conditions?.isTablet);
+          const reduceMotion = Boolean(context.conditions?.reduceMotion);
 
           gsap.set(rows, { xPercent: 0 });
 
@@ -265,17 +266,17 @@ const TestimonialCarousel = () => {
           }
 
           return createResponsiveCarousel(
-            getResponsiveMarqueeSpeed({ isDesktop, isTablet }),
+            getResponsiveMarqueeSpeed({ isDesktop, isTablet })
           );
         },
-        root,
+        root
       );
 
       return () => {
         media.revert();
       };
     },
-    { scope: rootRef },
+    { scope: rootRef }
   );
 
   useEffect(() => {
@@ -289,18 +290,18 @@ const TestimonialCarousel = () => {
       updatePointerPosition(event);
     };
 
-    document.addEventListener('pointermove', handlePointerMove, {
+    document.addEventListener("pointermove", handlePointerMove, {
       passive: true,
     });
 
     return () => {
-      document.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener("pointermove", handlePointerMove);
 
       if (closeHoverSyncTimeoutRef.current !== null) {
         window.clearTimeout(closeHoverSyncTimeoutRef.current);
       }
     };
-  }, []);
+  }, [updatePointerPosition]);
 
   return (
     <div

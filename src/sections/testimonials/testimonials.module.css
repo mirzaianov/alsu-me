@@ -1,6 +1,3 @@
-.testimonials {
-}
-
 .title {
   font-size: var(--font-heading-s);
   font-weight: 700;
@@ -23,6 +20,7 @@
 
 .copy {
   --stack-gap: var(--m);
+
   max-width: var(--mobile-text-wrapper);
 }
 

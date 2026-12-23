@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 4,
   "owner": "agy-1a68da2d",
-  "turn_id": "turn-4",
+  "turn_id": "turn-6",
   "checkout": {
     "git": true,
     "branch": "chore/KAN-174-dependabot",
-    "head": "3b9edc5cc7e37200a8c7553ad843f17a11c2f532"
+    "head": "bc9419ff8c7af25f37f327ced3b3a5721e316969"
   },
   "input_fingerprint": {
-    "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369",
+    "digest": "c5e5aa84b6a92dfd5ade45136cd7df773844bd68f6a0d6d9ae2a096c52b0d49e",
     "scope": "git:project-inputs",
     "excluded": [
       "docs/state/recovery.json",
@@ -20,22 +20,24 @@
     ]
   },
   "inline": {
+    "goal": "Adopt startup policy maintenance, GitHub host settings, Oxlint+Oxfmt (Ultracite), Stylelint, check aggregate, and AGENTS coding/task guidance",
     "completed": [
-      "Migrated .agents/project-files/ into docs/ and docs/state/recovery.json",
-      "Installed scripts/branch-policy.py, .github/workflows/branch-policy.yml, and hosted native hooks",
-      "Added knip 6.56.2, knip.json, pnpm check:unused, and cleaned 6 unused packages plus 1 unused export",
-      "Verified typecheck, lint, check:unused, build, Knip violation probe, real commit-msg probes, and 14 disposable branch-policy probes"
+      "Updated GitHub repo merge settings and Protect Develop/Protect Main rulesets (reread verified)",
+      "Migrated ESLint+Prettier (-205 pkgs) to Oxlint 1.98.0 + Ultracite 8.3.2 (core, react, next, anti-slop) + Oxfmt 0.83.0 and updated tsconfig target/lib to ES2023",
+      "Added Stylelint 18.2.0 + stylelint-config-standard 41.1.0, local pnpm check aggregate, and format/format:check/lint:css scripts",
+      "Adopted startup policy maintenance (.agents/r14z-policy.json, automatic_prepare, recorded baseline -> unchanged) and added Policy Maintenance, Coding Standards, and Task Tracking to AGENTS.md",
+      "Verified pnpm check, pnpm build, format idempotency, failure probes (anti-slop, format, stylelint), and post-edit commit-msg probes"
     ],
-    "next_action": "Review diff and decide on commit and optional further adoptions",
-    "goal": "Migrate to session recovery, adopt R14Z branch preset, and add Knip",
+    "next_action": "Review diff and commit changes, then open PR into develop",
     "remaining": [
       "Review and commit changes",
-      "Update GitHub Protect Develop and Protect Main rulesets from validate-branch-flow to branch-policy and disable squash/rebase merging"
+      "Open PR into develop to run first hosted branch-policy GitHub Actions workflow check"
     ]
   },
   "verification": [
     {
-      "result": "exit 0; static / prerendered",
+      "result": "exit 0; typecheck, lint, lint:css, format:check, check:unused, and static / build passed",
+      "command": "pnpm check && pnpm build",
       "fingerprint": {
         "scope": "git:project-inputs",
         "excluded": [
@@ -45,12 +47,12 @@
           "private-config-and-key-paths",
           "generated-and-runtime-directories"
         ],
-        "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369"
-      },
-      "command": "pnpm typecheck && pnpm lint && pnpm check:unused && pnpm build"
+        "digest": "c5e5aa84b6a92dfd5ade45136cd7df773844bd68f6a0d6d9ae2a096c52b0d49e"
+      }
     },
     {
-      "result": "14/14 branch probes, 3/3 commit-msg probes, knip violation=1 clean=0",
+      "result": "all probes failed on violations and propagated to pnpm check; commit-msg ok=0 tt=1; policy-drift state=unchanged",
+      "command": "failure probes (anti-slop, format, stylelint) + commit-msg probe + policy-drift check",
       "fingerprint": {
         "scope": "git:project-inputs",
         "excluded": [
@@ -60,9 +62,8 @@
           "private-config-and-key-paths",
           "generated-and-runtime-directories"
         ],
-        "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369"
-      },
-      "command": "disposable branch-policy probes + real commit-msg probes + knip violation probe"
+        "digest": "c5e5aa84b6a92dfd5ade45136cd7df773844bd68f6a0d6d9ae2a096c52b0d49e"
+      }
     }
   ]
 }

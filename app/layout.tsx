@@ -1,26 +1,28 @@
-import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
-import { Analytics } from '@vercel/analytics/next';
-import { siteMetadataContent } from '../src/content/ru/site-metadata';
-import './globals.css';
+import { Analytics } from "@vercel/analytics/next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 
-const isProduction = process.env.NODE_ENV === 'production';
+import { siteMetadataContent } from "../src/content/ru/site-metadata";
+
+import "./globals.css";
+
+const isProduction = process.env.NODE_ENV === "production";
 
 const inter = localFont({
   src: [
     {
-      path: '../src/assets/fonts/inter-v13-cyrillic_cyrillic-ext_latin_latin-ext-regular.woff2',
-      weight: '400',
-      style: 'normal',
+      path: "../src/assets/fonts/inter-v13-cyrillic_cyrillic-ext_latin_latin-ext-regular.woff2",
+      weight: "400",
+      style: "normal",
     },
     {
-      path: '../src/assets/fonts/inter-v13-cyrillic_cyrillic-ext_latin_latin-ext-700.woff2',
-      weight: '700',
-      style: 'normal',
+      path: "../src/assets/fonts/inter-v13-cyrillic_cyrillic-ext_latin_latin-ext-700.woff2",
+      weight: "700",
+      style: "normal",
     },
   ],
-  variable: '--font-inter',
-  display: 'swap',
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -30,21 +32,21 @@ export const metadata: Metadata = {
   manifest: siteMetadataContent.manifest,
   icons: {
     icon: [
-      { url: '/favicon.ico' },
+      { url: "/favicon.ico" },
       {
-        url: '/favicon-96x96.png',
-        sizes: '96x96',
-        type: 'image/png',
+        url: "/favicon-96x96.png",
+        sizes: "96x96",
+        type: "image/png",
       },
       {
-        url: '/favicon.svg',
-        type: 'image/svg+xml',
+        url: "/favicon.svg",
+        type: "image/svg+xml",
       },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: "/favicon.ico",
     apple: {
-      url: '/apple-touch-icon.png',
-      sizes: '180x180',
+      url: "/apple-touch-icon.png",
+      sizes: "180x180",
     },
   },
   openGraph: {
@@ -59,31 +61,26 @@ export const metadata: Metadata = {
       },
     ],
     locale: siteMetadataContent.locale,
-    type: 'website',
+    type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
 };
 
-type RootLayoutProps = {
+interface RootLayoutProps {
   children: React.ReactNode;
-};
+}
 
-const RootLayout = ({ children }: RootLayoutProps) => {
-  return (
-    <html
-      lang={siteMetadataContent.language}
-      className={inter.variable}
-    >
-      <body>
-        <div className="appRoot">{children}</div>
-        {isProduction ? <Analytics /> : null}
-      </body>
-    </html>
-  );
-};
+const RootLayout = ({ children }: RootLayoutProps) => (
+  <html lang={siteMetadataContent.language} className={inter.variable}>
+    <body>
+      <div className="appRoot">{children}</div>
+      {isProduction ? <Analytics /> : null}
+    </body>
+  </html>
+);
 
 export default RootLayout;

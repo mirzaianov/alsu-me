@@ -1,5 +1,6 @@
 .about {
   --section-gap-tablet: var(--2xl);
+
   position: relative;
 }
 
@@ -53,6 +54,7 @@
 
 .text {
   --stack-gap: var(--m);
+
   align-items: flex-start;
 }
 
