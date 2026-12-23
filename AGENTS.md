@@ -32,3 +32,12 @@ Before changing code, read:
 - Do not add extra routes, state libraries, test frameworks, deployment config, or new UI systems unless the task needs them.
 - Do not read `.env` or local secret files unless the user explicitly asks.
 - Treat `.agents/project-files/state` as the canonical project-state location.
+
+## Commit Messages
+
+- Use `feat`, `fix`, `refactor`, `docs`, `chore`, or `test`.
+- Keep the whole header, including type and scope, at most 50 characters.
+- Start the English subject uppercase, use imperative wording, and omit a final period.
+- Check the branch first and use its uppercase non-TT commit code as scope. Without one, omit scope unless the user directly supplied a valid non-TT code. Never infer a code from task records, plans, checkpoints, or previous commits; `TT-*` IDs are tracking-only.
+- Standard generated merge/revert, release-version, and fixup/squash exceptions remain enabled.
+- After every turn leaving agent-made Git-relevant edits, include `Suggested commit: <message>` based on the reviewed diff, including small code, docs, and config changes. Report unavailable checks without suppressing the suggestion. Suggestions do not authorize staging or committing.

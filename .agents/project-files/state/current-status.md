@@ -24,7 +24,7 @@ Status: project-state current repository state
 - `pnpm typecheck` runs `next typegen` before `tsc --noEmit`; `next-env.d.ts` is ignored because Next regenerates it for dev/build/typegen contexts. [Reason why added: Next 16 rewrites the generated route-types import between `.next/dev/types` and `.next/types`.]
 - ESLint 10 flat config is present in `eslint.config.js` with Next Core Web Vitals, TypeScript, React, hooks, import/accessibility, and Prettier coverage. `@eslint/compat` wraps both Next configurations to restore removed plugin APIs. The current React, import, and JSX accessibility plugins still declare ESLint peer ranges ending at v9, so pnpm reports those peer warnings. [Reason why added: the compatibility helper preserves the existing lint rules while upgrading ESLint; remove it when the plugins support v10 directly.]
 - Prettier config is present in `.prettierrc` and enforces LF line endings.
-- Husky and commitlint enforce commit-message checks through `.husky/commit-msg` and `commitlint.config.js`. [Reason why added: local commit-policy readiness is now enforced by repository-owned tooling.]
+- Husky and commitlint enforce commit-message checks through `.husky/install.mjs` (`pnpm run prepare`), `.husky/commit-msg`, and `commitlint.config.js` (rejecting `TT-*` scopes, matching branch commit codes, and keeping standard `defaultIgnores`). [Reason why added: local commit-policy readiness is enforced by repository-owned tooling with CI/production bootstrap guards.]
 - Available scripts:
   - `pnpm dev`
   - `pnpm typecheck`
