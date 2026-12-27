@@ -1,9 +1,9 @@
 minimumReleaseAge: 10080
 
 overrides:
-  fast-uri: 4.2.1
+  fast-uri: 4.2.3
+  minimatch@10: 11.0.19
   postcss: 8.5.28
 
 allowBuilds:
-  sharp@0.34.5: true
   unrs-resolver@1.12.2: true

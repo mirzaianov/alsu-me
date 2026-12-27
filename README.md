@@ -36,7 +36,7 @@
     corepack enable
     pnpm install
 
-Supported toolchain: Node.js `26.15.0` LTS and pnpm `12.8.1` stable.
+Supported toolchain: Node.js `26.15.0` LTS and pnpm `12.10.0` stable.
 
 Vercel Analytics is configured in `app/layout.tsx`.
 
