@@ -7,8 +7,7 @@
     minmax(56px, auto) auto auto auto auto
     minmax(84px, auto);
   align-content: start;
-  align-items: start;
-  justify-items: center;
+  place-items: start center;
   gap: var(--s);
   padding: var(--l) var(--xs) var(--m);
   border-radius: var(--s);

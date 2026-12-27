@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "revision": 4,
+  "owner": "agy-1a68da2d",
+  "turn_id": "turn-6",
+  "checkout": {
+    "git": true,
+    "branch": "chore/KAN-174-dependabot",
+    "head": "bc9419ff8c7af25f37f327ced3b3a5721e316969"
+  },
+  "input_fingerprint": {
+    "digest": "c5e5aa84b6a92dfd5ade45136cd7df773844bd68f6a0d6d9ae2a096c52b0d49e",
+    "scope": "git:project-inputs",
+    "excluded": [
+      "docs/state/recovery.json",
+      "docs/state/recovery.previous.json",
+      "docs/tasks/**",
+      "private-config-and-key-paths",
+      "generated-and-runtime-directories"
+    ]
+  },
+  "inline": {
+    "goal": "Adopt startup policy maintenance, GitHub host settings, Oxlint+Oxfmt (Ultracite), Stylelint, check aggregate, and AGENTS coding/task guidance",
+    "completed": [
+      "Updated GitHub repo merge settings and Protect Develop/Protect Main rulesets (reread verified)",
+      "Migrated ESLint+Prettier (-205 pkgs) to Oxlint 1.98.0 + Ultracite 8.3.2 (core, react, next, anti-slop) + Oxfmt 0.83.0 and updated tsconfig target/lib to ES2023",
+      "Added Stylelint 18.2.0 + stylelint-config-standard 41.1.0, local pnpm check aggregate, and format/format:check/lint:css scripts",
+      "Adopted startup policy maintenance (.agents/r14z-policy.json, automatic_prepare, recorded baseline -> unchanged) and added Policy Maintenance, Coding Standards, and Task Tracking to AGENTS.md",
+      "Verified pnpm check, pnpm build, format idempotency, failure probes (anti-slop, format, stylelint), and post-edit commit-msg probes"
+    ],
+    "next_action": "Review diff and commit changes, then open PR into develop",
+    "remaining": [
+      "Review and commit changes",
+      "Open PR into develop to run first hosted branch-policy GitHub Actions workflow check"
+    ]
+  },
+  "verification": [
+    {
+      "result": "exit 0; typecheck, lint, lint:css, format:check, check:unused, and static / build passed",
+      "command": "pnpm check && pnpm build",
+      "fingerprint": {
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ],
+        "digest": "c5e5aa84b6a92dfd5ade45136cd7df773844bd68f6a0d6d9ae2a096c52b0d49e"
+      }
+    },
+    {
+      "result": "all probes failed on violations and propagated to pnpm check; commit-msg ok=0 tt=1; policy-drift state=unchanged",
+      "command": "failure probes (anti-slop, format, stylelint) + commit-msg probe + policy-drift check",
+      "fingerprint": {
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ],
+        "digest": "c5e5aa84b6a92dfd5ade45136cd7df773844bd68f6a0d6d9ae2a096c52b0d49e"
+      }
+    }
+  ]
+}

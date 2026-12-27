@@ -32,11 +32,11 @@
 
     git clone https://github.com/mirzaianov/alsu-me.git
     cd alsu-me
-    nvm use 24.21.0
+    nvm use 26.15.0
     corepack enable
     pnpm install
 
-Supported toolchain: Node.js `24.21.0` LTS and pnpm `12.8.1` stable.
+Supported toolchain: Node.js `26.15.0` LTS and pnpm `12.8.1` stable.
 
 Vercel Analytics is configured in `app/layout.tsx`.
 
@@ -48,20 +48,13 @@ Next.js will start the development server on [http://localhost:3000/](http://loc
 
 ## Building and Running for Production
 
-    pnpm typecheck
-    pnpm lint
+    pnpm check
     pnpm build
     pnpm preview
 
-After `pnpm build`, the `/` route is prerendered as static content. The
-production build output should list `/` as a static route; if the page starts
-using request-time APIs, the build is configured to fail instead of silently
-switching to dynamic rendering.
+After `pnpm build`, the `/` route is prerendered as static content. The production build output should list `/` as a static route; if the page starts using request-time APIs, the build is configured to fail instead of silently switching to dynamic rendering.
 
-`pnpm preview` runs `next start` and serves the production build on
-[http://localhost:3000/](http://localhost:3000/). This project keeps the Next.js
-production runtime for headers, image handling, and analytics while serving the
-root page from its prebuilt static output.
+`pnpm preview` runs `next start` and serves the production build on [http://localhost:3000/](http://localhost:3000/). This project keeps the Next.js production runtime for headers, image handling, and analytics while serving the root page from its prebuilt static output.
 
 ## License
 

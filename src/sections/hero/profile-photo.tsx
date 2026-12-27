@@ -1,17 +1,20 @@
-import Image, { getImageProps } from 'next/image';
-import alsuHero from '../../assets/img/hero/alsu-hero.png';
-import alsuHeroTablet from '../../assets/img/hero/alsu-hero-tablet.png';
-import styles from './profile-photo.module.css';
+import Image, { getImageProps } from "next/image";
+
+import alsuHeroTablet from "../../assets/img/hero/alsu-hero-tablet.png";
+import alsuHero from "../../assets/img/hero/alsu-hero.png";
+
+import styles from "./profile-photo.module.css";
 
 const ProfilePhoto = () => {
-  const alt = 'Alsu in a formal office suit smiling';
+  const alt = "Alsu in a formal office suit smiling";
+
   const {
     props: { srcSet: tabletSrcSet },
   } = getImageProps({
     src: alsuHeroTablet,
     alt,
     quality: 100,
-    sizes: '(min-width: 1921px) 720px, 450px',
+    sizes: "(min-width: 1921px) 720px, 450px",
   });
 
   return (

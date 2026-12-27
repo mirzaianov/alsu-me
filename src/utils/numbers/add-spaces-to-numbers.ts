@@ -1,6 +1,6 @@
 const addSpacesToNumber = (number: number) => {
   let val = number.toString();
-  let res = '';
+  let res = "";
 
   while (val.length > 3) {
     res = ` ${val.slice(-3)}${res}`;

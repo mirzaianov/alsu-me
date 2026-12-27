@@ -1,27 +1,32 @@
-'use client';
+"use client";
 
-import { clsx } from 'clsx';
-import { useState, useEffect } from 'react';
-import { PiArrowFatUpFill } from 'react-icons/pi';
-import { commonUiContent } from '../../content/ru/common';
-import styles from './back-to-top.module.css';
+import { clsx } from "clsx";
+import { useState, useEffect } from "react";
+import { PiArrowFatUpFill } from "react-icons/pi";
+
+import { commonUiContent } from "../../content/ru/common";
+
+import styles from "./back-to-top.module.css";
 
 const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const dockBoundarySection = document.getElementById('about');
-      const footerSection = document.getElementById('footer');
+      const dockBoundarySection = document.querySelector("#about");
+      const footerSection = document.querySelector("#footer");
 
       if (!dockBoundarySection || !footerSection) {
         setIsVisible(false);
+
         return;
       }
 
       const currentScrollY = window.scrollY;
+
       const dockBoundaryOffset =
         dockBoundarySection.getBoundingClientRect().top + currentScrollY;
+
       const footerOffset =
         footerSection.getBoundingClientRect().top + currentScrollY - 1000;
 
@@ -36,10 +41,10 @@ const BackToTop = () => {
     };
 
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 

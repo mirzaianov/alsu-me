@@ -1,7 +1,5 @@
-import styles from './divider.module.css';
+import styles from "./divider.module.css";
 
-const Divider = () => {
-  return <div className={styles.divider}></div>;
-};
+const Divider = () => <div className={styles.divider} />;
 
 export default Divider;

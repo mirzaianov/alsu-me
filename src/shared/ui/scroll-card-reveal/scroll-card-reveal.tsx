@@ -1,17 +1,19 @@
-'use client';
+"use client";
 
-import { type HTMLAttributes, type ReactNode, useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { clsx } from 'clsx';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import styles from './scroll-card-reveal.module.css';
+import { useGSAP } from "@gsap/react";
+import { clsx } from "clsx";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
+
+import styles from "./scroll-card-reveal.module.css";
 
 type ScrollCardRevealProps = Omit<
   HTMLAttributes<HTMLElement>,
-  'children' | 'className'
+  "children" | "className"
 > & {
-  as?: 'div' | 'ul';
+  as?: "div" | "ul";
   children: ReactNode;
   className?: string;
   stagger?: number;
@@ -19,19 +21,20 @@ type ScrollCardRevealProps = Omit<
 
 const CARD_REVEAL_DURATION = 0.75;
 const CARD_REVEAL_STAGGER = 0.18;
-const CARD_REVEAL_START = 'top 80%';
-const CARD_REVEAL_READY_STATE = 'ready';
+const CARD_REVEAL_START = "top 80%";
+const CARD_REVEAL_READY_STATE = "ready";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const ScrollCardReveal = ({
-  as = 'div',
+  as = "div",
   children,
   className,
   stagger = CARD_REVEAL_STAGGER,
   ...rootProps
 }: ScrollCardRevealProps) => {
   const rootRef = useRef<HTMLElement | null>(null);
+
   const setRootRef = (node: HTMLElement | null) => {
     rootRef.current = node;
   };
@@ -48,19 +51,20 @@ const ScrollCardReveal = ({
 
       if (cards.length === 0) {
         root.dataset.scrollCardReveal = CARD_REVEAL_READY_STATE;
+
         return;
       }
 
       const media = gsap.matchMedia();
 
-      media.add('(prefers-reduced-motion: reduce)', () => {
+      media.add("(prefers-reduced-motion: reduce)", () => {
         root.dataset.scrollCardReveal = CARD_REVEAL_READY_STATE;
         gsap.set(cards, {
-          clearProps: 'opacity,visibility,transform,willChange',
+          clearProps: "opacity,visibility,transform,willChange",
         });
       });
       media.add(
-        '(prefers-reduced-motion: no-preference)',
+        "(prefers-reduced-motion: no-preference)",
         () => {
           const tween = gsap.fromTo(
             cards,
@@ -71,23 +75,23 @@ const ScrollCardReveal = ({
             },
             {
               autoAlpha: 1,
-              clearProps: 'opacity,visibility,transform,willChange',
+              clearProps: "opacity,visibility,transform,willChange",
               duration: CARD_REVEAL_DURATION,
-              ease: 'power2.out',
-              overwrite: 'auto',
+              ease: "power2.out",
+              overwrite: "auto",
               scale: 1,
               stagger: {
                 each: stagger,
-                from: 'start',
+                from: "start",
               },
               scrollTrigger: {
                 trigger: root,
                 start: CARD_REVEAL_START,
                 once: true,
               },
-              willChange: 'opacity, transform',
+              willChange: "opacity, transform",
               y: 0,
-            },
+            }
           );
 
           root.dataset.scrollCardReveal = CARD_REVEAL_READY_STATE;
@@ -96,35 +100,29 @@ const ScrollCardReveal = ({
             tween.kill();
           };
         },
-        root,
+        root
       );
 
       return () => {
         media.revert();
       };
     },
-    { scope: rootRef },
+    { scope: rootRef }
   );
 
   const revealProps = {
     ...rootProps,
     className: clsx(styles.reveal, className),
-    'data-scroll-card-reveal': 'pending',
+    "data-scroll-card-reveal": "pending",
   } as const;
 
   const reveal =
-    as === 'ul' ? (
-      <ul
-        ref={setRootRef}
-        {...revealProps}
-      >
+    as === "ul" ? (
+      <ul ref={setRootRef} {...revealProps}>
         {children}
       </ul>
     ) : (
-      <div
-        ref={setRootRef}
-        {...revealProps}
-      >
+      <div ref={setRootRef} {...revealProps}>
         {children}
       </div>
     );

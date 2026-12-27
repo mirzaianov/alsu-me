@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 3,
+  "owner": "agy-1a68da2d",
+  "turn_id": "turn-5",
+  "checkout": {
+    "git": true,
+    "branch": "chore/KAN-174-dependabot",
+    "head": "bc9419ff8c7af25f37f327ced3b3a5721e316969"
+  },
+  "input_fingerprint": {
+    "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369",
+    "scope": "git:project-inputs",
+    "excluded": [
+      "docs/state/recovery.json",
+      "docs/state/recovery.previous.json",
+      "docs/tasks/**",
+      "private-config-and-key-paths",
+      "generated-and-runtime-directories"
+    ]
+  },
+  "inline": {
+    "remaining": [
+      "Update GitHub repo merge settings and Protect Develop/Main rulesets",
+      "Migrate ESLint+Prettier to Oxlint+Oxfmt via Ultracite presets and anti-slop",
+      "Add Stylelint and local check/format:check aggregate scripts",
+      "Adopt .agents/r14z-policy.json startup policy maintenance and AGENTS.md sections",
+      "Run full verification, failure probes, policy baseline, and closeout checkpoint"
+    ],
+    "goal": "Adopt startup policy maintenance, GitHub host settings, Oxlint+Oxfmt (Ultracite), Stylelint, check aggregate, and AGENTS coding/task guidance",
+    "completed": [
+      "Recovered revision 2 checkpoint and inspected tool versions and GitHub rulesets"
+    ],
+    "next_action": "Update GitHub repo and rulesets then migrate to Oxlint/Oxfmt and Stylelint"
+  }
+}

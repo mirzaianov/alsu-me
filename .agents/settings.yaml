@@ -1,17 +1,25 @@
 project:
   name: alsu-me
   type: frontend
-  canonical_state_dir: .agents/project-files/state
+  canonical_state_dir: docs/state
+
+r14z_policy_maintenance: automatic_prepare
 
 runtime:
-  node: "24.15.0"
-  package_manager: npm
+  node: "26.15.0"
+  package_manager: pnpm
 
 commands:
-  lint: npm run lint
-  build: npm run build
-  dev: npm run dev
-  preview: npm run preview
+  check: pnpm check
+  typecheck: pnpm typecheck
+  lint: pnpm lint
+  lint_css: pnpm lint:css
+  format: pnpm format
+  format_check: pnpm format:check
+  check_unused: pnpm check:unused
+  build: pnpm build
+  dev: pnpm dev
+  preview: pnpm preview
 
 privacy:
   protected_paths:
@@ -19,7 +27,5 @@ privacy:
     - "*.local"
     - node_modules/
     - .npm-cache/
-
-git:
-  safe_directory: C:/Users/kirsan/Projects/alsu-me/chore/KAN-105-naming
-
+    - .pnpm-cache/
+    - .pnpm-store/

@@ -1,28 +1,25 @@
-'use client';
+"use client";
 
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
+import type { FocusEvent, PointerEvent } from "react";
+
+import { clientLogoContent } from "../../content/ru/hero";
 import {
-  useEffect,
-  useRef,
-  useState,
-  type FocusEvent,
-  type PointerEvent,
-} from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ClientLogo from './client-logo';
+  getResponsiveMarqueeSpeed,
+  responsiveMarqueeMediaQueries,
+} from "../../utils/gsap/responsive-marquee-speed";
 import {
   createScrollResponsiveMarquee,
   createViewportPausedAnimation,
   keepMarqueeLoopingInReverse,
   MARQUEE_NORMAL_TIME_SCALE,
-} from '../../utils/gsap/scroll-responsive-marquee';
-import {
-  getResponsiveMarqueeSpeed,
-  responsiveMarqueeMediaQueries,
-} from '../../utils/gsap/responsive-marquee-speed';
-import { clientLogoContent } from '../../content/ru/hero';
-import styles from './logo-marquee.module.css';
+} from "../../utils/gsap/scroll-responsive-marquee";
+import ClientLogo from "./client-logo";
+
+import styles from "./logo-marquee.module.css";
 
 const visualLogoSetCount = 3;
 
@@ -38,7 +35,7 @@ const LogoMarquee = () => {
   const syncTimelinePausedRef = useRef<(() => void) | null>(null);
 
   const pauseForHover = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === 'touch') {
+    if (event.pointerType === "touch") {
       return;
     }
 
@@ -48,7 +45,7 @@ const LogoMarquee = () => {
   const isPointerOverMarquee = (event: PointerEvent<HTMLElement>) => {
     const root = rootRef.current;
 
-    if (!root || event.pointerType === 'touch') {
+    if (!root || event.pointerType === "touch") {
       return false;
     }
 
@@ -74,7 +71,7 @@ const LogoMarquee = () => {
     }
 
     window.requestAnimationFrame(() => {
-      setIsFocusPaused(focusedElement.matches(':focus-visible'));
+      setIsFocusPaused(focusedElement.matches(":focus-visible"));
     });
   };
 
@@ -102,7 +99,7 @@ const LogoMarquee = () => {
 
       const items = gsap.utils.toArray<HTMLElement>(
         `[data-logo-marquee-item]`,
-        track,
+        track
       );
 
       if (items.length === 0) {
@@ -116,14 +113,12 @@ const LogoMarquee = () => {
           isDesktop: responsiveMarqueeMediaQueries.desktop,
           isMobile: responsiveMarqueeMediaQueries.mobile,
           isTablet: responsiveMarqueeMediaQueries.tablet,
-          reduceMotion: '(prefers-reduced-motion: reduce)',
+          reduceMotion: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
-          const { isDesktop, isTablet, reduceMotion } = context.conditions as {
-            isDesktop: boolean;
-            isTablet: boolean;
-            reduceMotion: boolean;
-          };
+          const isDesktop = Boolean(context.conditions?.isDesktop);
+          const isTablet = Boolean(context.conditions?.isTablet);
+          const reduceMotion = Boolean(context.conditions?.reduceMotion);
 
           gsap.set(items, { x: 0, xPercent: 0 });
 
@@ -143,11 +138,20 @@ const LogoMarquee = () => {
 
           gsap.set(items, {
             xPercent: (index, item) => {
-              const width = (widths[index] = parseFloat(
-                gsap.getProperty(item, 'width', 'px') as string,
-              ));
-              const x = parseFloat(gsap.getProperty(item, 'x', 'px') as string);
-              const xPercent = gsap.getProperty(item, 'xPercent') as number;
+              const width = Number(
+                String(gsap.getProperty(item, "width", "px")).replace(
+                  /px$/u,
+                  ""
+                )
+              );
+
+              widths[index] = width;
+
+              const x = Number(
+                String(gsap.getProperty(item, "x", "px")).replace(/px$/u, "")
+              );
+
+              const xPercent = Number(gsap.getProperty(item, "xPercent"));
 
               xPercents[index] = snap((x / width) * 100 + xPercent);
 
@@ -156,26 +160,32 @@ const LogoMarquee = () => {
           });
           gsap.set(items, { x: 0 });
 
-          const lastItem = items[items.length - 1];
+          const lastItem = items.at(-1);
+
+          if (!lastItem) {
+            return;
+          }
+
           const totalWidth =
             lastItem.offsetLeft +
             (xPercents[items.length - 1] / 100) * widths[items.length - 1] -
             startX +
-            lastItem.offsetWidth *
-              (gsap.getProperty(lastItem, 'scaleX') as number);
+            lastItem.offsetWidth * Number(gsap.getProperty(lastItem, "scaleX"));
 
           const timeline = gsap.timeline({
             repeat: -1,
-            defaults: { ease: 'none' },
+            defaults: { ease: "none" },
           });
+
           keepMarqueeLoopingInReverse(timeline);
 
-          items.forEach((item, index) => {
+          for (const [index, item] of items.entries()) {
             const currentX = (xPercents[index] / 100) * widths[index];
             const distanceToStart = item.offsetLeft + currentX - startX;
+
             const distanceToLoop =
               distanceToStart +
-              widths[index] * (gsap.getProperty(item, 'scaleX') as number);
+              widths[index] * Number(gsap.getProperty(item, "scaleX"));
 
             timeline
               .to(
@@ -183,17 +193,17 @@ const LogoMarquee = () => {
                 {
                   duration: distanceToLoop / pixelsPerSecond,
                   xPercent: snap(
-                    ((currentX - distanceToLoop) / widths[index]) * 100,
+                    ((currentX - distanceToLoop) / widths[index]) * 100
                   ),
                 },
-                0,
+                0
               )
               .fromTo(
                 item,
                 {
                   xPercent: snap(
                     ((currentX - distanceToLoop + totalWidth) / widths[index]) *
-                      100,
+                      100
                   ),
                 },
                 {
@@ -203,9 +213,9 @@ const LogoMarquee = () => {
                   immediateRender: false,
                   xPercent: xPercents[index],
                 },
-                distanceToLoop / pixelsPerSecond,
+                distanceToLoop / pixelsPerSecond
               );
-          });
+          }
 
           timeline
             .progress(1, true)
@@ -218,7 +228,9 @@ const LogoMarquee = () => {
             isPaused: () => isFocusPausedRef.current,
             trigger: root,
           });
+
           syncTimelinePausedRef.current = viewportAnimation.sync;
+
           const cleanupScrollResponsiveMarquee = createScrollResponsiveMarquee({
             animation: timeline,
             isActive: viewportAnimation.isActive,
@@ -228,19 +240,20 @@ const LogoMarquee = () => {
             cleanupScrollResponsiveMarquee();
             viewportAnimation.kill();
             timeline.kill();
+
             if (syncTimelinePausedRef.current === viewportAnimation.sync) {
               syncTimelinePausedRef.current = null;
             }
           };
         },
-        track,
+        track
       );
 
       return () => {
         media.revert();
       };
     },
-    { scope: rootRef },
+    { scope: rootRef }
   );
 
   useEffect(() => {
@@ -263,10 +276,7 @@ const LogoMarquee = () => {
       onPointerUp={syncHoverPause}
     >
       <div className={styles.marqueeViewport}>
-        <div
-          ref={trackRef}
-          className={styles.track}
-        >
+        <div ref={trackRef} className={styles.track}>
           {Array.from({ length: visualLogoSetCount }, (_, setIndex) =>
             clientLogoContent.map((logo) => {
               const isDuplicateSet = setIndex > 0;
@@ -279,12 +289,12 @@ const LogoMarquee = () => {
                   data-logo-marquee-item
                 >
                   <ClientLogo
-                    alt={isDuplicateSet ? '' : logo.alt}
+                    alt={isDuplicateSet ? "" : logo.alt}
                     src={logo.src}
                   />
                 </div>
               );
-            }),
+            })
           )}
         </div>
       </div>

@@ -1,6 +1,7 @@
 .services {
   --section-gap-tablet: var(--2xl);
   --section-gap-desktop: var(--3xl);
+
   position: relative;
 }
 
@@ -26,6 +27,7 @@
 
 .copy {
   --stack-gap: var(--m);
+
   max-width: var(--mobile-text-wrapper);
 }
 
@@ -43,11 +45,13 @@
 
 .badgeGroup {
   --stack-gap: var(--m);
+
   align-items: center;
 }
 
 .badgeGroupAlt {
   --stack-gap: var(--s);
+
   align-items: center;
 }
 
@@ -68,11 +72,13 @@
 
 .servicesGroup {
   --stack-gap: var(--m);
+
   align-items: center;
 }
 
 .cards {
   --grid-gap: var(--l);
+
   display: grid;
   grid-template-columns: var(--card-width);
   grid-auto-rows: 1fr;
@@ -97,6 +103,7 @@
 
   .copy {
     --stack-gap: var(--s);
+
     max-width: var(--tablet-text-wrapper);
   }
 
@@ -141,6 +148,7 @@
 
   .cards {
     --grid-gap: var(--xl);
+
     grid-template-columns: repeat(2, var(--card-width));
   }
 }
