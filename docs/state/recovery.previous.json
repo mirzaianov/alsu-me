@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 3,
-  "owner": "agy-1a68da2d",
+  "revision": 13,
+  "owner": "pi-dependabot",
   "turn_id": "turn-5",
   "checkout": {
     "git": true,
-    "branch": "chore/KAN-174-dependabot",
-    "head": "bc9419ff8c7af25f37f327ced3b3a5721e316969"
+    "branch": "develop",
+    "head": "02517beafc37a8e0a412f64e9e7409dcf8db6c7d"
   },
   "input_fingerprint": {
-    "digest": "624158d3931249da73353d334bcdd1e889631f592fd1592b8c5b88825551c369",
+    "digest": "c0402361b6960d75c54eca64417613f53e6b15c150a7e58f819decb14354f925",
     "scope": "git:project-inputs",
     "excluded": [
       "docs/state/recovery.json",
@@ -20,17 +20,30 @@
     ]
   },
   "inline": {
-    "remaining": [
-      "Update GitHub repo merge settings and Protect Develop/Main rulesets",
-      "Migrate ESLint+Prettier to Oxlint+Oxfmt via Ultracite presets and anti-slop",
-      "Add Stylelint and local check/format:check aggregate scripts",
-      "Adopt .agents/r14z-policy.json startup policy maintenance and AGENTS.md sections",
-      "Run full verification, failure probes, policy baseline, and closeout checkpoint"
-    ],
-    "goal": "Adopt startup policy maintenance, GitHub host settings, Oxlint+Oxfmt (Ultracite), Stylelint, check aggregate, and AGENTS coding/task guidance",
+    "goal": "Resolve Dependabot alerts while preserving seven-day release age",
     "completed": [
-      "Recovered revision 2 checkpoint and inspected tool versions and GitHub rulesets"
+      "Verified fixes and policy baseline. Approved branch, commit, push and PR into develop; base matches origin."
     ],
-    "next_action": "Update GitHub repo and rulesets then migrate to Oxlint/Oxfmt and Stylelint"
-  }
+    "remaining": [
+      "Create bugfix/dependency-security and publish reviewed changes."
+    ],
+    "next_action": "Create bugfix/dependency-security and publish reviewed changes."
+  },
+  "verification": [
+    {
+      "command": "pnpm audit && pnpm check && pnpm build",
+      "result": "exit 0; zero known vulnerabilities; full checks and static build passed",
+      "fingerprint": {
+        "digest": "c0402361b6960d75c54eca64417613f53e6b15c150a7e58f819decb14354f925",
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ]
+      }
+    }
+  ]
 }
