@@ -1,7 +1,9 @@
 .heroCTA {
   position: relative;
   overflow: hidden;
+
   --button-bg-hover: var(--primary-10);
+
   transition:
     transform var(--transition-primary),
     background-color var(--transition-primary),
@@ -24,8 +26,8 @@
   pointer-events: none;
   background: radial-gradient(
     circle at 20% 58%,
-    oklch(from var(--primary-10) l c h / 0.9) 0 26%,
-    oklch(from var(--primary-10) l c h / 0) 54%
+    oklch(from var(--primary-10) l c h / 90%) 0 26%,
+    oklch(from var(--primary-10) l c h / 0%) 54%
   );
   background-size: 88% 112%;
   background-position: -18% 48%;
@@ -45,14 +47,14 @@
   background-repeat: no-repeat;
   translate: 0 0;
   transition: translate 650ms ease-out;
-  content: '';
+  content: "";
 }
 
 .mesh::before {
   background: radial-gradient(
     circle at 75% 50%,
-    oklch(from var(--primary-30) l c h / 0.95) 0 18%,
-    oklch(from var(--primary-30) l c h / 0) 42%
+    oklch(from var(--primary-30) l c h / 95%) 0 18%,
+    oklch(from var(--primary-30) l c h / 0%) 42%
   );
   background-size: 88% 112%;
   animation: var(--animation-name-cta-mesh-red) 7.8s 180ms ease-in-out infinite
@@ -62,8 +64,8 @@
 .mesh::after {
   background: radial-gradient(
     circle at 50% 120%,
-    oklch(from var(--primary-20) l c h / 1) 0 20%,
-    oklch(from var(--primary-20) l c h / 0) 46%
+    oklch(from var(--primary-20) l c h / 100%) 0 20%,
+    oklch(from var(--primary-20) l c h / 0%) 46%
   );
   background-size: 75% 112%;
   animation: var(--animation-name-cta-mesh-yellow) 6.9s 780ms ease-in-out

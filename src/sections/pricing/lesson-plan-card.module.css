@@ -5,8 +5,7 @@
   display: grid;
   grid-template-rows: auto auto minmax(64px, auto) auto auto;
   align-content: start;
-  align-items: start;
-  justify-items: center;
+  place-items: start center;
   gap: var(--s);
   padding: var(--l) var(--xs) var(--m);
   border-radius: var(--s);
@@ -88,7 +87,8 @@
 .promo {
   --duration: 1.5s;
   --distance: 8px;
-  --pulse-color: oklch(from var(--primary-30) l c h / 0.5);
+  --pulse-color: oklch(from var(--primary-30) l c h / 50%);
+
   display: flex;
   justify-content: center;
   border-radius: 0.5rem;

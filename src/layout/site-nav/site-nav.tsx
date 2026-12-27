@@ -1,48 +1,44 @@
-'use client';
+"use client";
 
-import {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  type MouseEvent,
-} from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { clsx } from 'clsx';
-import {
-  siteNavigationItems,
-  type SectionId,
-} from '../../content/ru/navigation';
-import styles from './site-nav.module.css';
+import { useGSAP } from "@gsap/react";
+import { clsx } from "clsx";
+import { gsap } from "gsap";
+import { useState, useEffect, useRef, useCallback } from "react";
+import type { MouseEvent } from "react";
 
-const activeSectionRootMargin = '-12% 0px -82% 0px';
-const heroHash = '#hero';
-const rootPath = '/';
-const dockbarSelector = '[data-site-dockbar]';
-const observedItems = siteNavigationItems.filter(({ id }) => id !== 'hero');
+import { siteNavigationItems } from "../../content/ru/navigation";
+import type { SectionId } from "../../content/ru/navigation";
+
+import styles from "./site-nav.module.css";
+
+const activeSectionRootMargin = "-12% 0px -82% 0px";
+const heroHash = "#hero";
+const rootPath = "/";
+const dockbarSelector = "[data-site-dockbar]";
+const observedItems = siteNavigationItems.filter(({ id }) => id !== "hero");
 const dotFallbackSize = 4;
 const indicatorFadeDuration = 0.14;
 const indicatorTravelDuration = 0.78;
 const indicatorSwapDelay = indicatorTravelDuration - indicatorFadeDuration * 2;
 const pendingNavigationReleaseMs = 1800;
 
-type SiteNavLayout = 'inline' | 'block-1' | 'block-2' | 'block-3';
+type SiteNavLayout = "inline" | "block-1" | "block-2" | "block-3";
+
 const sectionIds = new Set<string>(siteNavigationItems.map(({ id }) => id));
 
 const isSectionId = (id: string): id is SectionId => sectionIds.has(id);
 
 const getPageTopScrollBehavior = (): ScrollBehavior =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'auto'
-    : 'smooth';
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 
-const scrollToPageTop = (behavior: ScrollBehavior = 'auto') => {
+const scrollToPageTop = (behavior: ScrollBehavior = "auto") => {
   window.scrollTo({ top: 0, left: 0, behavior });
 };
 
 const parsePixelValue = (value: string) => {
-  const parsedValue = Number.parseFloat(value);
+  const parsedValue = Number(value.trim().replace(/px$/u, ""));
 
   return Number.isFinite(parsedValue) ? parsedValue : 0;
 };
@@ -62,12 +58,14 @@ const getDockbarReservedOffset = () => {
 
 const getSectionScrollOffset = (
   target: HTMLElement,
-  options: { reserveDockbar: boolean },
+  options: { reserveDockbar: boolean }
 ) => {
   const targetTop = target.getBoundingClientRect().top + window.scrollY;
+
   const sectionOffset = parsePixelValue(
-    getComputedStyle(target).scrollMarginTop,
+    getComputedStyle(target).scrollMarginTop
   );
+
   const isScrollingUp = window.scrollY > targetTop;
 
   return isScrollingUp || options.reserveDockbar
@@ -78,19 +76,23 @@ const getSectionScrollOffset = (
 const scrollToSection = (
   target: HTMLElement,
   behavior: ScrollBehavior,
-  options = { reserveDockbar: false },
+  options?: { reserveDockbar: boolean }
 ) => {
   const targetTop = target.getBoundingClientRect().top + window.scrollY;
+  const resolvedOptions = options ?? { reserveDockbar: false };
 
   window.scrollTo({
-    top: Math.max(0, targetTop - getSectionScrollOffset(target, options)),
+    top: Math.max(
+      0,
+      targetTop - getSectionScrollOffset(target, resolvedOptions)
+    ),
     left: 0,
     behavior,
   });
 };
 
 const isBeforeAboutSection = () => {
-  const aboutSection = document.getElementById('about');
+  const aboutSection = document.querySelector<HTMLElement>("#about");
 
   if (!aboutSection) {
     return true;
@@ -104,7 +106,7 @@ const isBeforeAboutSection = () => {
 };
 
 const correctHashScrollPosition = () => {
-  const hash = window.location.hash;
+  const { hash } = window.location;
 
   if (!hash) {
     return;
@@ -112,37 +114,40 @@ const correctHashScrollPosition = () => {
 
   if (hash === heroHash) {
     scrollToPageTop();
-    window.history.replaceState(null, '', rootPath);
+    window.history.replaceState(null, "", rootPath);
     window.requestAnimationFrame(() => {
       scrollToPageTop();
-      window.history.replaceState(null, '', rootPath);
+      window.history.replaceState(null, "", rootPath);
     });
+
     return;
   }
 
-  const target = document.getElementById(hash.slice(1));
+  const target = document.querySelector<HTMLElement>(
+    `#${CSS.escape(hash.slice(1))}`
+  );
 
   if (!target) {
     return;
   }
 
-  scrollToSection(target, 'auto', { reserveDockbar: true });
+  scrollToSection(target, "auto", { reserveDockbar: true });
   window.requestAnimationFrame(() => {
-    scrollToSection(target, 'auto', { reserveDockbar: true });
+    scrollToSection(target, "auto", { reserveDockbar: true });
   });
 };
 
-type SiteNavProps = {
+interface SiteNavProps {
   hasAnimatedIndicator?: boolean;
   shouldCorrectHashOnMount?: boolean;
   type: SiteNavLayout;
   onNavigate?: (id: SectionId) => void;
-};
+}
 
-type IndicatorPosition = {
+interface IndicatorPosition {
   x: number;
   y: number;
-};
+}
 
 gsap.registerPlugin(useGSAP);
 
@@ -152,11 +157,13 @@ const SiteNav = ({
   type,
   onNavigate,
 }: SiteNavProps) => {
-  const [activeLink, setActiveLink] = useState<SectionId | ''>('hero');
+  const [activeLink, setActiveLink] = useState<SectionId | "">("hero");
   const navBarRef = useRef<HTMLUListElement | null>(null);
+
   const labelRefs = useRef<Partial<Record<SectionId, HTMLSpanElement | null>>>(
-    {},
+    {}
   );
+
   const pendingNavigationTargetRef = useRef<SectionId | null>(null);
   const pendingNavigationReleaseTimeoutRef = useRef<number | null>(null);
   const previousIndicatorPositionRef = useRef<IndicatorPosition | null>(null);
@@ -176,10 +183,10 @@ const SiteNav = ({
       pendingNavigationTargetRef.current = id;
       pendingNavigationReleaseTimeoutRef.current = window.setTimeout(
         clearPendingNavigationTarget,
-        pendingNavigationReleaseMs,
+        pendingNavigationReleaseMs
       );
     },
-    [clearPendingNavigationTarget],
+    [clearPendingNavigationTarget]
   );
 
   const getIndicatorPosition = useCallback(
@@ -194,12 +201,13 @@ const SiteNav = ({
       const navBarRect = navBar.getBoundingClientRect();
       const labelRect = label.getBoundingClientRect();
       const indicatorStyles = getComputedStyle(navBar);
+
       const dotSize =
         parsePixelValue(
-          indicatorStyles.getPropertyValue('--nav-current-dot-size'),
+          indicatorStyles.getPropertyValue("--nav-current-dot-size")
         ) || dotFallbackSize;
 
-      if (type === 'inline') {
+      if (type === "inline") {
         return {
           x:
             labelRect.left -
@@ -211,7 +219,7 @@ const SiteNav = ({
       }
 
       const dotGap = parsePixelValue(
-        indicatorStyles.getPropertyValue('--nav-current-dot-gap'),
+        indicatorStyles.getPropertyValue("--nav-current-dot-gap")
       );
 
       return {
@@ -219,7 +227,7 @@ const SiteNav = ({
         y: labelRect.top - navBarRect.top + labelRect.height / 2 - dotSize / 2,
       };
     },
-    [type],
+    [type]
   );
 
   useGSAP(
@@ -230,18 +238,20 @@ const SiteNav = ({
         return;
       }
 
-      if (type !== 'inline') {
+      if (type !== "inline") {
         gsap.set(navBar, {
-          '--nav-current-dot-opacity': 0,
+          "--nav-current-dot-opacity": 0,
         });
+
         return;
       }
 
       if (!activeLink) {
         delete navBar.dataset.indicatorReady;
         gsap.set(navBar, {
-          '--nav-current-dot-opacity': 0,
+          "--nav-current-dot-opacity": 0,
         });
+
         return;
       }
 
@@ -252,16 +262,18 @@ const SiteNav = ({
       }
 
       const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
+        "(prefers-reduced-motion: reduce)"
       ).matches;
+
       const previousPosition = previousIndicatorPositionRef.current;
+
       const startPosition = previousPosition
         ? {
             x: parsePixelValue(
-              getComputedStyle(navBar).getPropertyValue('--nav-current-dot-x'),
+              getComputedStyle(navBar).getPropertyValue("--nav-current-dot-x")
             ),
             y: parsePixelValue(
-              getComputedStyle(navBar).getPropertyValue('--nav-current-dot-y'),
+              getComputedStyle(navBar).getPropertyValue("--nav-current-dot-y")
             ),
           }
         : null;
@@ -270,49 +282,51 @@ const SiteNav = ({
 
       if (!hasAnimatedIndicator || !startPosition || reduceMotion) {
         if (!hasAnimatedIndicator && startPosition && !reduceMotion) {
-          navBar.dataset.indicatorReady = 'true';
+          navBar.dataset.indicatorReady = "true";
           gsap
             .timeline({
               defaults: {
-                overwrite: 'auto',
+                overwrite: "auto",
               },
               onComplete: () => {
                 previousIndicatorPositionRef.current = targetPosition;
               },
             })
             .set(navBar, {
-              '--nav-current-dot-opacity': 1,
-              '--nav-current-dot-x': `${startPosition.x}px`,
-              '--nav-current-dot-y': `${startPosition.y}px`,
+              "--nav-current-dot-opacity": 1,
+              "--nav-current-dot-x": `${startPosition.x}px`,
+              "--nav-current-dot-y": `${startPosition.y}px`,
             })
             .to(navBar, {
               duration: indicatorFadeDuration,
-              ease: 'power1.out',
-              '--nav-current-dot-opacity': 0,
+              ease: "power1.out",
+              "--nav-current-dot-opacity": 0,
             })
             .set(
               navBar,
               {
-                '--nav-current-dot-x': `${targetPosition.x}px`,
-                '--nav-current-dot-y': `${targetPosition.y}px`,
+                "--nav-current-dot-x": `${targetPosition.x}px`,
+                "--nav-current-dot-y": `${targetPosition.y}px`,
               },
-              `+=${indicatorSwapDelay}`,
+              `+=${indicatorSwapDelay}`
             )
             .to(navBar, {
               duration: indicatorFadeDuration,
-              ease: 'power1.in',
-              '--nav-current-dot-opacity': 1,
+              ease: "power1.in",
+              "--nav-current-dot-opacity": 1,
             });
+
           return;
         }
 
         gsap.set(navBar, {
-          '--nav-current-dot-opacity': 1,
-          '--nav-current-dot-x': `${targetPosition.x}px`,
-          '--nav-current-dot-y': `${targetPosition.y}px`,
+          "--nav-current-dot-opacity": 1,
+          "--nav-current-dot-x": `${targetPosition.x}px`,
+          "--nav-current-dot-y": `${targetPosition.y}px`,
         });
-        navBar.dataset.indicatorReady = 'true';
+        navBar.dataset.indicatorReady = "true";
         previousIndicatorPositionRef.current = targetPosition;
+
         return;
       }
 
@@ -325,43 +339,43 @@ const SiteNav = ({
       gsap
         .timeline({
           defaults: {
-            overwrite: 'auto',
+            overwrite: "auto",
           },
           onComplete: () => {
             previousIndicatorPositionRef.current = targetPosition;
           },
         })
         .set(navBar, {
-          '--nav-current-dot-opacity': 1,
-          '--nav-current-dot-x': `${startPosition.x}px`,
-          '--nav-current-dot-y': `${startPosition.y}px`,
+          "--nav-current-dot-opacity": 1,
+          "--nav-current-dot-x": `${startPosition.x}px`,
+          "--nav-current-dot-y": `${startPosition.y}px`,
         })
         .call(() => {
-          navBar.dataset.indicatorReady = 'true';
+          navBar.dataset.indicatorReady = "true";
         })
         .to(navBar, {
           duration: 0.1,
-          ease: 'power2.out',
-          '--nav-current-dot-x': `${startPosition.x - unitX * 5}px`,
-          '--nav-current-dot-y': `${startPosition.y - unitY * 5}px`,
+          ease: "power2.out",
+          "--nav-current-dot-x": `${startPosition.x - unitX * 5}px`,
+          "--nav-current-dot-y": `${startPosition.y - unitY * 5}px`,
         })
         .to(navBar, {
           duration: 0.36,
-          ease: 'power3.out',
-          '--nav-current-dot-x': `${targetPosition.x + unitX * 8}px`,
-          '--nav-current-dot-y': `${targetPosition.y + unitY * 8}px`,
+          ease: "power3.out",
+          "--nav-current-dot-x": `${targetPosition.x + unitX * 8}px`,
+          "--nav-current-dot-y": `${targetPosition.y + unitY * 8}px`,
         })
         .to(navBar, {
           duration: 0.14,
-          ease: 'power2.inOut',
-          '--nav-current-dot-x': `${targetPosition.x - unitX * 4}px`,
-          '--nav-current-dot-y': `${targetPosition.y - unitY * 4}px`,
+          ease: "power2.inOut",
+          "--nav-current-dot-x": `${targetPosition.x - unitX * 4}px`,
+          "--nav-current-dot-y": `${targetPosition.y - unitY * 4}px`,
         })
         .to(navBar, {
           duration: 0.18,
-          ease: 'elastic.out(1, 0.55)',
-          '--nav-current-dot-x': `${targetPosition.x}px`,
-          '--nav-current-dot-y': `${targetPosition.y}px`,
+          ease: "elastic.out(1, 0.55)",
+          "--nav-current-dot-x": `${targetPosition.x}px`,
+          "--nav-current-dot-y": `${targetPosition.y}px`,
         });
     },
     {
@@ -372,12 +386,12 @@ const SiteNav = ({
         type,
       ],
       scope: navBarRef,
-    },
+    }
   );
 
   useEffect(() => {
     const handleResize = () => {
-      if (type !== 'inline' || !activeLink) {
+      if (type !== "inline" || !activeLink) {
         return;
       }
 
@@ -390,18 +404,18 @@ const SiteNav = ({
         }
 
         gsap.set(navBar, {
-          '--nav-current-dot-opacity': 1,
-          '--nav-current-dot-x': `${targetPosition.x}px`,
-          '--nav-current-dot-y': `${targetPosition.y}px`,
+          "--nav-current-dot-opacity": 1,
+          "--nav-current-dot-x": `${targetPosition.x}px`,
+          "--nav-current-dot-y": `${targetPosition.y}px`,
         });
         previousIndicatorPositionRef.current = targetPosition;
       });
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [activeLink, getIndicatorPosition, type]);
 
@@ -416,13 +430,13 @@ const SiteNav = ({
       return;
     }
 
-    const newHash = activeLink === 'hero' ? '' : `#${activeLink}`;
+    const newHash = activeLink === "hero" ? "" : `#${activeLink}`;
 
     if (window.location.hash !== newHash) {
       window.history.replaceState(
         null,
-        '',
-        `${window.location.pathname}${newHash}`,
+        "",
+        `${window.location.pathname}${newHash}`
       );
     }
   }, [activeLink]);
@@ -437,61 +451,63 @@ const SiteNav = ({
         correctHashScrollPosition();
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
+
+    window.addEventListener("hashchange", handleHashChange);
 
     const updateHeroActiveState = () => {
       if (isBeforeAboutSection()) {
         const pendingNavigationTarget = pendingNavigationTargetRef.current;
 
-        if (pendingNavigationTarget && pendingNavigationTarget !== 'hero') {
+        if (pendingNavigationTarget && pendingNavigationTarget !== "hero") {
           return;
         }
 
-        setActiveLink('hero');
+        setActiveLink("hero");
         clearPendingNavigationTarget();
       }
     };
 
     updateHeroActiveState();
-    window.addEventListener('scroll', updateHeroActiveState, { passive: true });
+    window.addEventListener("scroll", updateHeroActiveState, { passive: true });
 
     const observedIds = new Set<SectionId>();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          const id = entry.target.id;
+        for (const entry of entries) {
+          const { id } = entry.target;
 
           if (entry.isIntersecting && isSectionId(id)) {
             const pendingNavigationTarget = pendingNavigationTargetRef.current;
 
             if (pendingNavigationTarget && pendingNavigationTarget !== id) {
-              return;
+              continue;
             }
 
             setActiveLink(id);
             clearPendingNavigationTarget();
           }
-        });
+        }
       },
       {
         rootMargin: activeSectionRootMargin,
         threshold: 0,
-      },
+      }
     );
 
     const observeAvailableSections = () => {
-      observedItems.forEach(({ id }) => {
+      for (const { id } of observedItems) {
         if (observedIds.has(id)) {
-          return;
+          continue;
         }
 
-        const section = document.getElementById(id);
+        const section = document.querySelector(`#${id}`);
 
         if (section) {
           observer.observe(section);
           observedIds.add(id);
         }
-      });
+      }
 
       return observedIds.size === observedItems.length;
     };
@@ -510,8 +526,8 @@ const SiteNav = ({
     }
 
     return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-      window.removeEventListener('scroll', updateHeroActiveState);
+      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("scroll", updateHeroActiveState);
       clearPendingNavigationTarget();
       mutationObserver.disconnect();
       observer.disconnect();
@@ -527,22 +543,23 @@ const SiteNav = ({
 
     const behavior = getPageTopScrollBehavior();
 
-    if (id === 'hero') {
+    if (id === "hero") {
       if (window.location.pathname !== rootPath || window.location.hash) {
-        window.history.pushState(null, '', rootPath);
+        window.history.pushState(null, "", rootPath);
       }
 
       scrollToPageTop(behavior);
+
       return;
     }
 
     const hash = `#${id}`;
 
     if (window.location.hash !== hash) {
-      window.history.pushState(null, '', hash);
+      window.history.pushState(null, "", hash);
     }
 
-    const target = document.getElementById(id);
+    const target = document.querySelector<HTMLElement>(`#${id}`);
 
     if (target) {
       scrollToSection(target, behavior);
@@ -550,21 +567,15 @@ const SiteNav = ({
   };
 
   return (
-    <ul
-      ref={navBarRef}
-      className={clsx(styles.navBar, styles[type])}
-    >
+    <ul ref={navBarRef} className={clsx(styles.navBar, styles[type])}>
       {siteNavigationItems.map((item) => (
-        <li
-          className={clsx(styles.item, styles[item.id])}
-          key={item.id}
-        >
+        <li className={clsx(styles.item, styles[item.id])} key={item.id}>
           <a
             aria-label={item.ariaLabel}
             className={styles.link}
-            href={item.id === 'hero' ? rootPath : `#${item.id}`}
+            href={item.id === "hero" ? rootPath : `#${item.id}`}
             onClick={(event) => handleClick(event, item.id)}
-            aria-current={activeLink === item.id ? 'location' : undefined}
+            aria-current={activeLink === item.id ? "location" : undefined}
           >
             <span
               ref={(node) => {

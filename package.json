@@ -1,27 +1,26 @@
 {
   "name": "alsu-me",
-  "private": true,
   "version": "1.5.0",
+  "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.8.1",
-  "engines": {
-    "node": ">=24.21.0",
-    "pnpm": ">=12.8.1"
-  },
   "scripts": {
     "preinstall": "node scripts/ensure-pnpm.js",
     "dev": "varlock run -- next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "oxlint --deny-warnings",
+    "lint:css": "stylelint \"**/*.css\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check:unused": "knip",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:css && pnpm format:check && pnpm check:unused",
     "preview": "next start",
     "start": "next start",
-    "prepare": "husky"
+    "prepare": "node .husky/install.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
     "@gsap/react": "^2.1.2",
-    "@uidotdev/usehooks": "^2.4.1",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",
@@ -35,27 +34,25 @@
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
-    "@eslint/compat": "^2.1.1",
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@varlock/keepass-plugin": "^2.0.3",
-    "eslint": "^10.11.0",
-    "eslint-config-next": "^16.3.6",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-prettier": "^5.5.6",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.12.0",
     "husky": "^9.1.7",
+    "knip": "^6.56.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "postcss": "8.5.28",
-    "prettier": "^3.9.9",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.70.1",
+    "ultracite": "8.3.2",
     "varlock": "^1.21.0"
-  }
+  },
+  "engines": {
+    "node": ">=26.15.0",
+    "pnpm": ">=12.8.1"
+  },
+  "packageManager": "pnpm@12.8.1"
 }

@@ -14,7 +14,7 @@
 }
 
 .navBar::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -22,19 +22,15 @@
   width: var(--nav-current-dot-size);
   height: var(--nav-current-dot-size);
   border-radius: 50%;
-  background-color: currentColor;
+  background-color: currentcolor;
   opacity: var(--nav-current-dot-opacity);
   pointer-events: none;
-  transform: translate3d(
-    var(--nav-current-dot-x),
-    var(--nav-current-dot-y),
-    0
-  );
+  transform: translate3d(var(--nav-current-dot-x), var(--nav-current-dot-y), 0);
   will-change: transform, opacity;
 }
 
 .inline {
-  grid-template-areas: 'hero about services pricing testimonials contact';
+  grid-template-areas: "hero about services pricing testimonials contact";
   min-width: 460px;
   max-width: 640px;
   margin: 0 auto;
@@ -45,29 +41,29 @@
   --mobile-menu-touch-target: 48px;
 
   grid-template-areas:
-    'hero'
-    'about'
-    'services'
-    'pricing'
-    'testimonials'
-    'contact';
+    "hero"
+    "about"
+    "services"
+    "pricing"
+    "testimonials"
+    "contact";
   justify-content: start;
   gap: var(--xs);
 }
 
 .block-2 {
   grid-template-areas:
-    'hero services testimonials'
-    'about pricing contact';
+    "hero services testimonials"
+    "about pricing contact";
   justify-content: start;
   gap: var(--l);
 }
 
 .block-3 {
   grid-template-areas:
-    'hero pricing'
-    'about testimonials'
-    'services contact';
+    "hero pricing"
+    "about testimonials"
+    "services contact";
   justify-content: start;
   gap: var(--l);
 }
@@ -140,7 +136,7 @@
 }
 
 .link::before {
-  content: '';
+  content: "";
   position: absolute;
   z-index: -1;
   inset: calc(0px - var(--button-layout-padding-block))
@@ -156,18 +152,18 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .link:not([aria-current='location']):hover::before {
+  .link:not([aria-current="location"]):hover::before {
     background-color: var(--interactive-soft-background);
     border-color: var(--interactive-soft-background);
   }
 }
 
-.link:not([aria-current='location']):active {
+.link:not([aria-current="location"]):active {
   scale: var(--interactive-press-scale);
   translate: 0 var(--interactive-press-translate-y);
 }
 
-.link:not([aria-current='location']):active::before {
+.link:not([aria-current="location"]):active::before {
   background-color: var(--interactive-soft-background);
   border-color: var(--interactive-soft-background);
 }
@@ -177,7 +173,7 @@
   outline-offset: 2px;
 }
 
-.link:not([aria-current='location']):focus-visible::before {
+.link:not([aria-current="location"]):focus-visible::before {
   background-color: var(--interactive-soft-background);
   border-color: var(--interactive-soft-background);
 }
@@ -187,32 +183,30 @@
   display: inline-block;
 }
 
-.link[aria-current='location'] .linkLabel::after {
-  content: '';
+.link[aria-current="location"] .linkLabel::after {
+  content: "";
   position: absolute;
   width: var(--nav-current-dot-size);
   height: var(--nav-current-dot-size);
   border-radius: 50%;
-  background-color: currentColor;
+  background-color: currentcolor;
   opacity: 1;
   pointer-events: none;
 }
 
-.inline .link[aria-current='location'] .linkLabel::after {
+.inline .link[aria-current="location"] .linkLabel::after {
   bottom: calc(0px - var(--nav-current-dot-size) / 2);
   left: 50%;
   transform: translateX(-50%);
 }
 
-.navBar:not(.inline) .link[aria-current='location'] .linkLabel::after {
+.navBar:not(.inline) .link[aria-current="location"] .linkLabel::after {
   top: 50%;
-  left: calc(
-    0px - var(--nav-current-dot-gap) - var(--nav-current-dot-size)
-  );
+  left: calc(0px - var(--nav-current-dot-gap) - var(--nav-current-dot-size));
   transform: translateY(-50%);
 }
 
-.inline[data-indicator-ready='true'] .linkLabel::after {
+.inline[data-indicator-ready="true"] .linkLabel::after {
   opacity: 0;
 }
 

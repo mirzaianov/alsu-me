@@ -5,8 +5,8 @@
 }
 
 html {
-  --scrollbar-thumb: oklch(from var(--neutral-90) l c h / 0.48);
-  --scrollbar-thumb-hover: oklch(from var(--primary-10) l c h / 0.72);
+  --scrollbar-thumb: oklch(from var(--neutral-90) l c h / 48%);
+  --scrollbar-thumb-hover: oklch(from var(--primary-10) l c h / 72%);
   --scrollbar-track: var(--secondary-15);
 
   scroll-behavior: smooth;
@@ -148,6 +148,7 @@ h6 {
 .title {
   --title-align: center;
   --title-max: none;
+
   width: 100%;
   max-width: var(--title-max);
   margin: 0;
@@ -165,8 +166,8 @@ h6 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--cluster-gap, var(--s));
-  row-gap: var(--cluster-row-gap, var(--cluster-gap, var(--s)));
+  gap: var(--cluster-row-gap, var(--cluster-gap, var(--s)))
+    var(--cluster-gap, var(--s));
 }
 
 .gridCards {
@@ -184,7 +185,7 @@ h6 {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }

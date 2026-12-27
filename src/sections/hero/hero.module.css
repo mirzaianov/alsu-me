@@ -85,8 +85,7 @@
     min-height: max(760px, calc(100svh - 104px));
     justify-content: flex-start;
     gap: clamp(var(--l), 4svh, var(--3xl));
-    padding-block-start: clamp(var(--xl), 7svh, 96px);
-    padding-block-end: var(--xl);
+    padding-block: clamp(var(--xl), 7svh, 96px) var(--xl);
     padding-inline: var(--3xl);
   }
 
@@ -134,7 +133,6 @@
       ),
       max(900px, calc(100svh - 120px))
     );
-    padding-block-start: clamp(var(--xl), 6svh, 108px);
-    padding-block-end: 56px;
+    padding-block: clamp(var(--xl), 6svh, 108px) 56px;
   }
 }
