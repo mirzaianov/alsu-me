@@ -11,8 +11,8 @@ Browser-dependent behavior is isolated in client components for header/nav state
 ## Tooling Baseline
 
 - Node.js `26.15.0` LTS is pinned in `.nvmrc`; `package.json` requires `>=26.15.0`.
-- pnpm `12.8.1` is pinned via `packageManager` and `engines.pnpm >=12.8.1`, locked by `pnpm-lock.yaml`, and enforced by `scripts/ensure-pnpm.js` on `preinstall` (accepting pnpm user agents, Corepack's pnpm `.mjs` entrypoint, and Vercel's install environment).
-- `pnpm-workspace.yaml` enforces `minimumReleaseAge: 10080` (7 days) and version-scoped `allowBuilds` for `sharp@0.34.5` and `unrs-resolver@1.12.2`.
+- pnpm `12.10.0` is pinned via `packageManager` and `engines.pnpm >=12.10.0`, locked by `pnpm-lock.yaml`, and enforced by `scripts/ensure-pnpm.js` on `preinstall` (accepting pnpm user agents, Corepack's pnpm `.mjs` entrypoint, and Vercel's install environment).
+- `pnpm-workspace.yaml` enforces `minimumReleaseAge: 10080` (7 days) and version-scoped `allowBuilds` for `unrs-resolver@1.12.2`.
 - Next.js 16 with `next.config.ts` typed by TypeScript, React 19, and strict TypeScript.
 - TypeScript 7 (`@typescript/native` npm alias) supplies `tsc`, while `typescript` aliases `@typescript/typescript6` for tools that import the compiler API. `pnpm typecheck` runs `next typegen && tsc --noEmit` targeting `ES2023`; `next-env.d.ts` is gitignored because Next regenerates it across dev/build/typegen contexts.
 - Oxlint (`1.98.0`) + Ultracite (`8.3.2`) in `oxlint.config.ts` enforce `core`, `react`, `next`, and all bundled `anti-slop` rules at error (`pnpm lint`).
